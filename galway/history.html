@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Galway 経緯と訂正</title><style>body{margin:0}
+:root{--bg:#f6f7f8;--fg:#1d2328;--mut:#5b6670;--line:#d5dade;--acc:#1f5f8b;--card:#ffffff;--ok:#1d7a46;--ng:#b3261e;--warn:#fff4d6;--warnl:#d9a520;
+--fs:'Noto Sans JP',system-ui,sans-serif;--fh:'Noto Sans JP',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181b;--fg:#e3e7ea;--mut:#9aa5ae;--line:#334049;--acc:#7ab8e0;--card:#1c2226;--ok:#5cc98a;--ng:#ff8a80;--warn:#3a3220;--warnl:#a8801c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181b;--fg:#e3e7ea;--mut:#9aa5ae;--line:#334049;--acc:#7ab8e0;--card:#1c2226;--ok:#5cc98a;--ng:#ff8a80;--warn:#3a3220;--warnl:#a8801c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--fs);font-size:15px;line-height:1.8;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.6rem;line-height:1.4;text-wrap:balance;margin:.3em 0}
+h2{font-size:1.25rem;border-bottom:2px solid var(--acc);padding-bottom:.2em;margin-top:2.2em}
+h3{font-size:1.05rem;margin-top:1.6em;color:var(--acc)}
+p,li{max-width:42em}
+.cover{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-top:16px}
+.kind{font-family:var(--fm);font-size:.78rem;letter-spacing:.08em;color:var(--mut);margin:0}
+.sub{color:var(--mut);margin:.2em 0 1em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:.9rem}dt{color:var(--mut)}dd{margin:0}
+.draft{background:var(--warn);border-left:4px solid var(--warnl);padding:10px 16px;font-size:.88rem}
+.draft ul{margin:.3em 0 0;padding-left:1.2em}
+figure{margin:1.4em 0}.fw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
+.fw img{display:block;max-width:100%;min-width:560px}
+figcaption,.cn,caption{font-size:.85rem;color:var(--mut);text-align:left}
+.tw{overflow-x:auto;margin:1.2em 0 .3em}
+table{border-collapse:collapse;font-size:.88rem;min-width:100%}
+caption{padding-bottom:6px;color:var(--fg)}
+th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap}
+th{background:var(--card);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--fm);font-size:.85rem}
+.ok{color:var(--ok);font-weight:600}.ng{color:var(--ng);font-weight:600}
+.ref{font-size:.85rem;color:var(--mut)}
+ code{font-family:var(--fm);font-size:.85em} ol li{margin-bottom:.5em} .vol{margin:.2em 0;font-weight:600} .toc ol{columns:2;column-gap:2em;padding-left:1.2em;font-size:.9rem} @media (max-width:640px){.toc ol{columns:1}} .keys li{margin-bottom:.4em} .note{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:1em 0;font-size:.9rem} .note.warn{border-left:4px solid var(--warnl)} .g3d{margin:1.2em 0;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--card)} .g3d-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.85rem;margin-bottom:8px} .g3d-sl{display:flex;align-items:center;gap:6px} .g3d-sl input[type=range]{width:140px} .g3d-ctl output{font-family:var(--fm);font-size:.8rem;min-width:4.5em} #g3d-view{width:100%;min-height:200px;touch-action:none} #g3d-leg,#g3a-leg{max-width:100%;display:block;margin-top:6px} .g3a-wrap{position:relative} .g3a-cap{padding:8px 4px 0;font-size:.85rem;line-height:1.5;min-height:5.2em} #g3a-t1{font-weight:700;font-size:.95rem} .g3a-sc[aria-pressed=true]{font-weight:700;outline:2px solid var(--acc)} #g3a-view{width:100%} .g3d button{font:inherit;padding:3px 10px}</style></head><body><main><p><a href="index.html">← 報告書 版 1.0 へ戻る</a></p><h1>Galway 会議室 報告書：経緯と訂正</h1>
+<p>本文から移した、訂正の経緯と、人の位置を直す前の計算。本文の結論はこのページの計算を使っていない。</p>
+<h2>人の位置を直す前の計算</h2>
+<p>版 0.4 までの計算（「旧・2 段（最初の面の温度）」〜「旧・三角を閉じる」）は、人 P1 を机の西側に置いていた。論文の図 5・7 では P1 は机の東側（窓側）にいる。風速の測点 EW2 が計算の人の胴の中に入っていたのはこのためである。直した 「基準・南向き」 と直す前の 「旧・2 段（連成の面の温度）」 の差は 14 点で最大 0.28 ℃ で、前の計算の結論（面の温度の与え方・壁の扱い・Vx を 0 にすることは分布を直さない）はそのまま使える。</p>
+<div class="tw"><table><caption><b>表 H15</b>　人の位置を直す前の計算</caption><thead><tr><th>計算</th><th>内容</th><th>偏り</th><th>偏りを除いた RMSE</th><th>±0.5 ℃ の点</th><th>窓側の上下の差 柱 3／柱 4</th><th>1.1 m 窓側−奥</th><th>入口の三角から戻る</th></tr></thead><tbody><tr><td>「旧・2 段（最初の面の温度）」</td><td class="n">2 つに分けた計算。面の温度は最初の熱収支の計算の値（人の並び：旧）</td><td class="n">+0.62</td><td class="n">0.38</td><td class="n">7/14</td><td class="n">+1.34／+1.12</td><td class="n">+0.28</td><td class="n">47 %</td></tr><tr><td>「連成（面の温度を決めた計算）」</td><td class="n">連成（放射と流れを一緒に解く。理想気体・fvDOM）（旧）</td><td class="n">+0.80</td><td class="n">0.50</td><td class="n">3/14</td><td class="n">+1.50／+1.36</td><td class="n">+0.31</td><td class="n">48 %</td></tr><tr><td>「旧・2 段（連成の面の温度）」</td><td class="n">「連成（面の温度を決めた計算）」 の面の温度で固定した 2 つに分けた計算（旧）</td><td class="n">+0.85</td><td class="n">0.42</td><td class="n">3/14</td><td class="n">+1.32／+1.29</td><td class="n">+0.27</td><td class="n">48 %</td></tr><tr><td>「旧・Vx 0」</td><td class="n">「旧・2 段（連成の面の温度）」 の入口の Vx を 0 に（旧）</td><td class="n">+0.53</td><td class="n">0.45</td><td class="n">9/14</td><td class="n">+1.20／+0.80</td><td class="n">+0.18</td><td class="n">44 %</td></tr><tr><td>「旧・低 Re k-ε」</td><td class="n">「旧・2 段（連成の面の温度）」 を低 Re k-ε で壁まで解く（旧）</td><td class="n">+0.84</td><td class="n">0.45</td><td class="n">4/14</td><td class="n">+1.39／+1.33</td><td class="n">+0.18</td><td class="n">61 %</td></tr><tr><td>「旧・三角に外の全圧」</td><td class="n">「旧・2 段（連成の面の温度）」 の入口の三角の外の全圧を 0.267 m²/s² に（旧）</td><td class="n">+0.67</td><td class="n">0.42</td><td class="n">3/14</td><td class="n">+1.43／+1.23</td><td class="n">+0.23</td><td class="n">24 %</td></tr><tr><td>「旧・三角を閉じる」</td><td class="n">「旧・2 段（連成の面の温度）」 の入口の三角を閉じる（旧）</td><td class="n">+0.30</td><td class="n">0.46</td><td class="n">9/14</td><td class="n">+1.69／+1.25</td><td class="n">+0.15</td><td class="n">0 %</td></tr></tbody></table></div><p class="cn">「連成（面の温度を決めた計算）」 は理想気体・fvDOM の連成、ほかは 「連成（面の温度を決めた計算）」 の面の温度で固定（「旧・2 段（最初の面の温度）」 は最初の熱収支の計算の値）。「旧・低 Re k-ε」 は低 Re k-ε・壁まで解く（y⁺ の面平均 1.4〜6.9）。</p>
+<h2>誤りと直したこと</h2>
+<ul><li>人 P1 の位置を論文と違えて置いていた（2 人とも机の西側）。論文の図 5・7 に合わせて直した（「基準・南向き」 以降）。</li><li>「旧・2 段（連成の面の温度）」・「旧・Vx 0」・「旧・低 Re k-ε」 の最初の計算は、初めの場を写すときに境界の値まで前の計算から写していた。内部の場だけを写すように直してやり直した（本報告の値はすべてやり直した分）。</li><li>流れの形の判定「0.25 m/s の等値面が窓の壁から 2.5 m 以上届くか」は、床を這う流れでも満たしてしまい区別できなかった。「乱れ 5 %」 の結果を見る前に「出口の隅に届くか」に直した（計画書 追記 16）。</li><li>格子にゆがみの大きい面が 1 つある（最大 4.5）。どの計算でも同じ。</li></ul></main></body></html>
