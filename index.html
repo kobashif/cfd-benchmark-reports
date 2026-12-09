@@ -184,7 +184,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">市街地風環境</p>
-  <p class="count">AIJ 市街地風環境ベンチマーク（CC BY 4.0）&nbsp;&nbsp;6 件</p>
+  <p class="count">AIJ 市街地風環境ベンチマーク（CC BY 4.0）&nbsp;&nbsp;7 件</p>
 
   <ol class="list">
     <li><a class="item" href="aij-caseA/">
@@ -277,6 +277,20 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 3.0：風の強い場所の順位は実用になりますが、風速は全体に 17〜18 % 低く出ます。乱流モデルを替えても一致は変わりません。</strong>
         </p>
         <p class="src">風洞実験 ＋ 現地観測　｜　実市街地</p>
+      </span>
+    </a></li>
+    <li><a class="item" href="aij-caseJ/">
+      <img class="thumb" src="thumbs/aij-caseJ.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">ケース J — 温度差のある流れの中の角柱とガスの広がり</span>
+          <span class="key">465 点</span>
+        </span>
+        <p class="desc">
+          床を温めた風洞の中に 1:1:2 の角柱を置き、建物の風下の床から出したガスの広がりを、風速・温度・ガスの濃さの 3 つで照合しました。
+          <strong>版 2.0：風速と温度の分布の形は合い（相関 0.94・0.91）、濃い所の位置も合いますが、出口のそばを 5.8 倍濃く出し、横と上への広がりが足りません（2 倍以内の点 33 %）。</strong>
+        </p>
+        <p class="src">風洞実験 &middot; 東京工芸大学　｜　420,327 セル・標準 k-&epsilon;・定常 RANS</p>
       </span>
     </a></li>
   </ol>
@@ -565,7 +579,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">方法</p>
-  <p class="count">3 件</p>
+  <p class="count">4 件</p>
 
   <ol class="list">
     <li><a class="item" href="aij-caseF-qsof/">
@@ -580,6 +594,20 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>差は実測との誤差の約 1/10 で、風環境の判定もほぼ変わりません。</strong>
         </p>
         <p class="src">AIJ ケース F（新宿）16 風向 &middot; 現地実測・風洞実験　｜　QuickStart と OpenFOAM v2606・標準 k-&epsilon;</p>
+      </span>
+    </a></li>
+    <li><a class="item" href="aij-caseJ-qsof/">
+      <img class="thumb" src="thumbs/aij-caseJ-qsof.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">自作ソルバーと OpenFOAM の比較検証（温度差とガスの広がり）</span>
+          <span class="key">差の RMS 0.063 %</span>
+        </span>
+        <p class="desc">
+          浮力・建物の表面温度・流入の温度の分布・ガスの広がりを含む流れ（ケース J）を、同じメッシュ・同じ条件で QuickStart と OpenFOAM で解いた。全セルの風速の差は最大の風速の 0.063 %、温度の差は 0.011 ℃。
+          <strong>差は実測との外れの 1/100 以下で、照合の結論はどちらのソルバーでも同じです。</strong>
+        </p>
+        <p class="src">AIJ ケース J &middot; 風洞実験　｜　QuickStart と OpenFOAM v2606・標準 k-&epsilon;</p>
       </span>
     </a></li>
     <li><a class="item" href="metrics/">
@@ -625,7 +653,7 @@ footer strong{color:var(--ink);font-weight:600}
   <p>
     使用ソルバーは OpenFOAM v2606（ESI）。
     各レポートは計算結果から自動生成しており、記載の数値は実行ログと同じものです。
-    トップページのサムネイルは、市街地風環境の 6 件は計算格子の境界面から、残りは各レポートの図から自動で作っています。
+    トップページのサムネイルは、市街地風環境のケース A〜F は計算格子の境界面から、残りは各レポートの図から自動で作っています。
   </p>
 </footer>
 
