@@ -420,7 +420,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">市街地の拡散</p>
-  <p class="count">ValUr ソフィア市街地の風洞実験（4TU.ResearchData、CC BY 4.0）&nbsp;&nbsp;2 件</p>
+  <p class="count">ValUr ソフィア市街地の風洞実験（4TU.ResearchData、CC BY 4.0）&nbsp;&nbsp;3 件</p>
 
   <ol class="list">
     <li><a class="item" href="valur-sofia/">
@@ -432,7 +432,7 @@ footer strong{color:var(--ink);font-weight:600}
         </span>
         <p class="desc">
           ソフィア中心部の市街地模型（1:350、建物 1,156 棟）で、地面近くの 2 つの点源から出したガスの濃さを、高さ 1.75 m の 76 点で照合しました。
-          <strong>版 1.0：煙の向きと街路に沿って曲がる道筋、平均の水準は合います（FB +0.04・+0.16）が、煙が細い筋のまま流れて横へ広がらず、2 倍以内の点は全点で 12 %・24 % です。領域は風洞の測定部に合わせたので、AIJ ガイドラインの側面・閉塞率の目安は満たしません。</strong>
+          <strong>版 1.1：煙の向きと街路に沿って曲がる道筋、平均の水準は合います（FB +0.04・+0.16）が、煙が細い筋のまま流れて横へ広がらず、2 倍以内の点は全点で 12 %・24 % です。領域は風洞の測定部に合わせたので、AIJ ガイドラインの側面・閉塞率の目安は満たしません。</strong>
         </p>
         <p class="src">風洞実験 &middot; アイントホーフェン工科大学　｜　4,254,936 セル・標準 k-&epsilon;・定常 RANS</p>
       </span>
@@ -449,6 +449,20 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 2.0：煙の向きと街路に沿って曲がる道筋、平均の水準は合います（FB +0.06・+0.01）が、煙が細い筋のまま流れて横へ広がらず、2 倍以内の点は全点で 21 %・21 % です。領域は風洞の測定部に合わせたので、AIJ ガイドラインの側面・閉塞率の目安は満たしません。</strong>
         </p>
         <p class="src">風洞実験 &middot; アイントホーフェン工科大学　｜　4,254,936 セル・標準 k-&epsilon;・定常 RANS・カットセル</p>
+      </span>
+    </a></li>
+    <li><a class="item" href="valur-sofia-cmp/">
+      <img class="thumb" src="thumbs/valur-sofia-cmp.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">ソフィア — QS と OpenFOAM の比較（建物の置き方の影響）</span>
+          <span class="key">3 通り</span>
+        </span>
+        <p class="desc">
+          同じ市街地模型と 76 点を、QS（カットセルあり）、QS（カットセルなし）、OpenFOAM の 3 通りで解いて比べました。カットセルなしと OpenFOAM は、格子と建物の置き方（階段状）をそろえています。
+          <strong>版 1.0：同じ格子なら QS と OpenFOAM の濃さはほぼ一致します（点ごとの比の中央値 1.00、8 割の点が ±2 % 以内）。カットセルの有無では点ごとに 0.3〜4 倍変わり、差は発生源の近くと交差点に集まります。実測との一致は 3 通りとも同じ程度です（2 倍以内の点 12〜24 %）。</strong>
+        </p>
+        <p class="src">風洞実験 &middot; アイントホーフェン工科大学　｜　4,254,936 セル・標準 k-&epsilon;・定常 RANS・3 通り</p>
       </span>
     </a></li>
   </ol>
