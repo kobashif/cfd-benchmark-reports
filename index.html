@@ -169,8 +169,8 @@ footer strong{color:var(--ink);font-weight:600}
     合わなかった項目も、途中で撤回した結論も、そのまま残してあります。
   </p>
   <p class="note">
-    <b>新しく公開した報告書</b>（2026-11-30）：
-    <a href="crossvent/ldsm.html">通風ベンチマーク 第4編　局所相似モデルとの照合</a>
+    <b>新しく公開した報告書</b>（2026-12-18）：
+    <a href="aij-eddy3d/">AIJ ケース A〜F：Eddy3D 公開検証（aij.eddy3d.com）との照合</a>
   </p>
   <p class="note">
     <b>これは途中経過の公開です。</b>
@@ -184,7 +184,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">市街地風環境</p>
-  <p class="count">AIJ 市街地風環境ベンチマーク（CC BY 4.0）&nbsp;&nbsp;11 件</p>
+  <p class="count">AIJ 市街地風環境ベンチマーク（CC BY 4.0）&nbsp;&nbsp;12 件</p>
 
   <ol class="list">
     <li><a class="item" href="aij-caseA/">
@@ -347,6 +347,20 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 1.1：場所による大小の並びは合います（相関 0.91〜0.95）が、街区の中の風が遅く（建物の高さ以下の hit rate 0.14）、空気が暖かすぎ、ガスが約 3 倍濃く溜まります。</strong>
         </p>
         <p class="src">風洞実験　｜　3,096,628 セル・標準 k-&epsilon;・定常 RANS（20 回の平均）</p>
+      </span>
+    </a></li>
+    <li><a class="item" href="aij-eddy3d/">
+      <img class="thumb" src="thumbs/aij-eddy3d.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">ケース A〜F — Eddy3D 公開検証との照合</span>
+          <span class="key">同一基準比較</span>
+        </span>
+        <p class="desc">
+          <code>aij.eddy3d.com</code>（API Release 3.12.0）の公開検証結果と本サイトの過去検証を、評価量（<code>|U|</code>）・無次元化基準・風向条件を揃えて照合しました。
+          <strong>ケース A・B・C・D（熱線・全体）・E（SW）で本サイトの方が高精度であり、同じ <code>realizable k-&epsilon;</code> 同士が互角であることから、乱流モデルの選定と実測流入の入力が差の主因と分かります。</strong>
+        </p>
+        <p class="src">aij.eddy3d.com Release 3.12.0（OpenFOAM 12 ほか）　｜　ケース A〜F 6 件・既知課題も照合</p>
       </span>
     </a></li>
   </ol>
