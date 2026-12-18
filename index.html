@@ -420,14 +420,14 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">市街地の拡散</p>
-  <p class="count">ValUr ソフィア市街地の風洞実験（4TU.ResearchData、CC BY 4.0）&nbsp;&nbsp;1 件</p>
+  <p class="count">ValUr ソフィア市街地の風洞実験（4TU.ResearchData、CC BY 4.0）&nbsp;&nbsp;2 件</p>
 
   <ol class="list">
     <li><a class="item" href="valur-sofia/">
       <img class="thumb" src="thumbs/valur-sofia.jpg" alt="" loading="lazy" width="560" height="291">
       <span>
         <span class="head">
-          <span class="title">ソフィア — 実市街地の 2 つの点源のガスの濃さ</span>
+          <span class="title">ソフィア — 実市街地の 2 つの点源のガスの濃さ（OpenFOAM）</span>
           <span class="key">76 点</span>
         </span>
         <p class="desc">
@@ -435,6 +435,20 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 1.0：煙の向きと街路に沿って曲がる道筋、平均の水準は合います（FB +0.04・+0.16）が、煙が細い筋のまま流れて横へ広がらず、2 倍以内の点は全点で 12 %・24 % です。領域は風洞の測定部に合わせたので、AIJ ガイドラインの側面・閉塞率の目安は満たしません。</strong>
         </p>
         <p class="src">風洞実験 &middot; アイントホーフェン工科大学　｜　4,254,936 セル・標準 k-&epsilon;・定常 RANS</p>
+      </span>
+    </a></li>
+    <li><a class="item" href="valur-sofia-qs/">
+      <img class="thumb" src="thumbs/valur-sofia-qs.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">ソフィア — 実市街地の 2 つの点源のガスの濃さ（QS）</span>
+          <span class="key">76 点</span>
+        </span>
+        <p class="desc">
+          同じ市街地模型と 76 点を QuickStart（QS）で解きました。建物の斜めの壁は、セルの中で切る扱い（カットセル）で置いています。
+          <strong>版 2.0：煙の向きと街路に沿って曲がる道筋、平均の水準は合います（FB +0.06・+0.01）が、煙が細い筋のまま流れて横へ広がらず、2 倍以内の点は全点で 21 %・21 % です。領域は風洞の測定部に合わせたので、AIJ ガイドラインの側面・閉塞率の目安は満たしません。</strong>
+        </p>
+        <p class="src">風洞実験 &middot; アイントホーフェン工科大学　｜　4,254,936 セル・標準 k-&epsilon;・定常 RANS・カットセル</p>
       </span>
     </a></li>
   </ol>
