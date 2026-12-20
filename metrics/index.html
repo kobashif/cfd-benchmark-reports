@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>検証指標の考え方 RMSE と R² だけでは足りない場面 — CFD-METRICS-001 版 1.2</title>
+<title>検証指標の考え方 RMSE と R² だけでは足りない場面 — CFD-METRICS-001 版 1.3</title>
 <meta name="description" content="RMSE と R² だけでは足りない場面の扱い。hit rate（VDI 3783/9・COST 732）の導入と、測点を除いてよい条件">
 <style>
 :root{--ground:#EEF1F4;--paper:#FFFFFF;--sunk:#F2F5F7;--ink:#14202B;
@@ -88,11 +88,12 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <div class="kind">数値流体解析 報告書 / CFD ANALYSIS REPORT</div>
 <h1>検証指標の考え方<br>RMSE と R² だけでは足りない場面</h1>
 <p class="sub">実測値の小さい点・測定の不確かな点をどう扱うか。hit rate（VDI 3783/9・COST Action 732）の導入と、測点を除いてよい条件</p>
-<dl><dt>文書番号</dt><dd>CFD-METRICS-001</dd><dt>版数</dt><dd>1.2</dd><dt>発行日</dt><dd>2026-09-28</dd><dt>適用範囲</dt><dd>本サイトの全ベンチマーク報告書に共通</dd><dt>参照元</dt><dd>各報告書の妥当性確認の章から参照される</dd><dt>題材</dt><dd>AIJ ケース F（新宿・実市街地）の実測と計算</dd></dl>
+<dl><dt>文書番号</dt><dd>CFD-METRICS-001</dd><dt>版数</dt><dd>1.3</dd><dt>発行日</dt><dd>2026-12-20</dd><dt>適用範囲</dt><dd>本サイトの全ベンチマーク報告書に共通</dd><dt>参照元</dt><dd>各報告書の妥当性確認の章から参照される</dd><dt>題材</dt><dd>AIJ ケース F（新宿・実市街地）の実測と計算</dd></dl>
 <div class="series"><b>本報告書はシリーズの一編です。</b> 本編は個別のケースに属さない共通の編である</div>
 </div>
-<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-09-06</td><td>初版。hit rate の導入、W の決め方、測点を除いてよい条件、ケース F 東風向の実例</td></tr><tr><td class="num">1.1</td><td class="num">2026-09-07</td><td>決定係数の節を、採用した定義を述べる形に改めた。他の報告と並べるときの注意（傾きは直接比較できる、R² は定義を確かめる）を残し、どの資料に定義が載っているかの議論は落とした。定義の比較表は、公開済みの風向だけを載せるようにした。</td></tr><tr><td class="num">1.2</td><td class="num">2026-09-28</td><td>ケース F の数値を公開中の版 2.7（14 風向）に合わせた（版 1.1 は風向 N・S・W の、当時の値だった）。5 章を、全ケースに共通の収束の規則（報告する量の変化で止める）に改めた。7 章の表の R² が 1:1 型であることを明記した（1 章の決まりに合わせた）。8 章に、到達状態の書き分け、前後を言う条件、W を 1 つ置くときに要る W を併記することを足した。</td></tr></tbody></table></div>
+<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-09-06</td><td>初版。hit rate の導入、W の決め方、測点を除いてよい条件、ケース F 東風向の実例</td></tr><tr><td class="num">1.1</td><td class="num">2026-09-07</td><td>決定係数の節を、採用した定義を述べる形に改めた。他の報告と並べるときの注意（傾きは直接比較できる、R² は定義を確かめる）を残し、どの資料に定義が載っているかの議論は落とした。定義の比較表は、公開済みの風向だけを載せるようにした。</td></tr><tr><td class="num">1.2</td><td class="num">2026-09-28</td><td>ケース F の数値を公開中の版 2.7（14 風向）に合わせた（版 1.1 は風向 N・S・W の、当時の値だった）。5 章を、全ケースに共通の収束の規則（報告する量の変化で止める）に改めた。7 章の表の R² が 1:1 型であることを明記した（1 章の決まりに合わせた）。8 章に、到達状態の書き分け、前後を言う条件、W を 1 つ置くときに要る W を併記することを足した。</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-20</td><td>ケース F の数値が版 2.7 の計算のものであり、いまの報告書（版 3.3）の値とは違うことを注記した。数値は変えていない。</td></tr></tbody></table></div>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#s1">1. R² は「どの定義か」を書かずに使わない</a></li><li><a href="#s2">2. 問題</a></li><li><a href="#s3">3. hit rate の定義</a></li><li><a href="#s4">4. W をどう決めるか</a></li><li><a href="#s5">5. 収束条件をどう決めるか</a></li><li><a href="#s6">6. 測点を除いてよい条件</a></li><li><a href="#s7">7. 実例 — ケース F 東風向の 1 点</a></li><li><a href="#s8">8. 本サイトでの報告の仕方</a></li><li><a href="#s9">9. 参考文献</a></li><li><a href="#s__">付録　図表一覧</a></li></ol></nav>
+<div class="note"><b>本編のケース F の数値は、版 2.7 の計算のものである。</b>ケース F の報告書は版 3.3（2026-12-20）で、領域と格子を替えて全風向を計算し直したので、<b>いまの報告書の値とは違う。</b>本編は指標の性質を示すための例なので、値はそのまま残す。7 章の風向 E の振動は、版 3.3 の計算では現れていない。いまの値は <a href="../aij-caseF/">ケース F の報告書</a>、当時の値は <a href="../aij-caseF/v2.7/">版 2.7 の凍結版</a>にある。</div>
 <h2 id="s1">1. R² は「どの定義か」を書かずに使わない</h2>
 <p>同じ「決定係数」という語が、少なくとも 2 つの別の量を指す。<b>分母が違う。</b></p>
 <div class="scroller"><table><caption>表 2　2 つの決定係数</caption><thead><tr><th>呼び方</th><th>式</th><th>分母</th><th>負のときの意味</th></tr></thead><tbody><tr><td>ガイドブック型（原点通過回帰）</td><td>1 − Σ(y−ax)² / Σ(y−ȳ)²　　a = Σxy/Σx²</td><td><b>計算値</b> y の分散</td><td>原点を通る比例関係が、計算値のばらつきを計算値の平均以下にしか説明できない</td></tr><tr><td>1:1 型（Nash–Sutcliffe）</td><td>1 − Σ(y−x)² / Σ(x−x̄)²</td><td><b>実測値</b> x の分散</td><td>実測の平均を答えにした方がまだ当たる</td></tr></tbody></table></div><p class="capnote">x = 実測、y = 計算。<b>本サイトの報告書は上段の形（分母が計算値の分散）を用いている。</b></p>
@@ -133,7 +134,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <p class="note"><b>規格本体（VDI 3783 Blatt 9）は有償であり、本サイトでは購入していない。</b>したがって規格が定める W の値は参照していない。本編の W の扱いは、公開文献に記載された定義（D = 0.25、q ≥ 0.66）にもとづく<b>当方の判断である。</b></p>
 <h2 id="s__">付録　図表一覧</h2>
 <p><b>表</b></p><ol><li>改訂履歴</li><li>2 つの決定係数</li><li>同じ計算・同じ実測でも、定義が変われば値も符号も変わる（ケース F）</li><li>R² と hit rate は同じ順位を与えない（ケース F・風向ごと）</li><li>記号</li><li>W を振ったときの hit rate（例: ケース F 風向 N・風洞 22 点）</li><li>測点を除くための条件</li><li>1 点の扱いを変えたときの指標（ケース F 風向 E・現地観測）</li></ol>
-<div class="sig"><div>文書番号 CFD-METRICS-001 ／ 版 1.2 ／ 発行 2026-09-28</div><div>本編の数値は後処理の出力から機械的に生成しており、本文に直接記入した値は無い。</div></div>
+<div class="sig"><div>文書番号 CFD-METRICS-001 ／ 版 1.3 ／ 発行 2026-12-20</div><div>本編の数値は後処理の出力から機械的に生成しており、本文に直接記入した値は無い。</div></div>
 </div>
 </body>
 </html>

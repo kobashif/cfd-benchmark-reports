@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIJ ケース A〜F：Eddy3D 公開検証（aij.eddy3d.com）との照合 — CFD-AIJ-CMP-001 版 1.0</title>
+<title>AIJ ケース A〜F：Eddy3D 公開検証（aij.eddy3d.com）との照合 — CFD-AIJ-CMP-001 版 1.1</title>
 <meta name="description" content="本リポジトリの AIJ 市街地風環境ベンチマーク（ケース A〜F）過去検証データと、aij.eddy3d.com（Release 3.12.0）公開検証結果を同一基準・同一評価量で照合した比較報告書。">
 <style>
 :root{--ground:#EEF1F4;--paper:#FFFFFF;--sunk:#F2F5F7;--ink:#14202B;
@@ -85,8 +85,8 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <p class="sub">本サイトの OpenFOAM v2606 検証記録（ケース A〜F）と、aij.eddy3d.com（API Release 3.12.0）の公開検証値・既知課題（known_issues）の突き合わせ</p>
 <dl>
 <dt>文書番号</dt><dd>CFD-AIJ-CMP-001</dd>
-<dt>版数</dt><dd>1.0</dd>
-<dt>発行日</dt><dd>2026-12-18</dd>
+<dt>版数</dt><dd>1.1</dd>
+<dt>発行日</dt><dd>2026-12-20</dd>
 <dt>比較元（本サイト）</dt><dd>AIJ ケース A〜F 各報告書（OpenFOAM v2606 ESI / simpleFoam）</dd>
 <dt>比較先（公開 API）</dt><dd>aij.eddy3d.com / Release 3.12.0（2026-11-29・OpenFOAM 12 ほか）</dd>
 <dt>対象ケース</dt><dd>AIJ 市街地風環境ベンチマーク ケース A・B・C・D・E・F</dd>
@@ -94,7 +94,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <div class="series"><b>本報告書は AIJ 市街地風環境ベンチマーク群の横断照合編である。</b> 個別の計算詳細は <a href="../aij-caseA/">ケース A</a>・<a href="../aij-caseB/">B</a>・<a href="../aij-caseC/">C</a>・<a href="../aij-caseD/">D</a>・<a href="../aij-caseE/">E</a>・<a href="../aij-caseF/">F</a>、検証指標の定義は <a href="../metrics/">検証指標の考え方</a> を参照。</div>
 </div>
 
-<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-12-18</td><td>初版。aij.eddy3d.com API Release 3.12.0 の validation.json・submissions.json・各ケース pairs CSV を取得し、本サイト過去検証（ケース A〜F）と同一基準・同一評価量で照合。</td></tr></tbody></table></div>
+<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-12-18</td><td>初版。aij.eddy3d.com API Release 3.12.0 の validation.json・submissions.json・各ケース pairs CSV を取得し、本サイト過去検証（ケース A〜F）と同一基準・同一評価量で照合。</td></tr><tr><td class="num">1.1</td><td class="num">2026-12-20</td><td>本サイトのケース A・B（版 2.6）とケース F（版 3.3）が、領域を広げて計算し直した版に改まったので、表と図の値がどの版のものかを明記し、新しい値での比べを 3.7 節に加えた。ケース F を z のまま比べたとき（<code>literal</code>）の「Eddy3D 優位」は、風洞ではほぼ並んだので、要旨・3.6 節・6 章の文を直した。表と図の値は変えていない</td></tr></tbody></table></div>
 
 <nav class="toc"><h2>目次</h2><ol>
 <li><a href="#s0">0. 要旨</a></li>
@@ -111,7 +111,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <h2 id="s0">0. 要旨</h2>
 <p>本サイトの AIJ 市街地風環境ベンチマーク過去検証（ケース A〜F）を、Eddy3D 開発チームが公開しているベンチマーク検証プラットフォーム <code>https://aij.eddy3d.com/</code>（API Release <code>3.12.0</code>、2026-11-29 公開）と照合した。</p>
 <div class="note good"><h4>結論：全体として本サイトの過去検証の方が精度が出ている</h4>
-<p><b>サーミスタの比較量（<code>|U|</code> と <code>√(|U|²+2k)</code>）、ケース C の無次元化基準風速、風向カバレッジの 3 点</b>を揃えて比較すると、ケース A・B・C・D（同一物理量の熱線および 3 風向全体）・E（建設後 SW）で本サイトの方が RMSE・相関係数 r・±25 % 以内（hit rate）とも優位である。ケース F（NNW のみ比較可能）は測点の高さ基準によって優劣が分かれる（地盤面基準 <code>agl</code> では本サイト優位、発表 z 座標そのまま <code>literal</code> では Eddy3D 優位）。</p>
+<p><b>サーミスタの比較量（<code>|U|</code> と <code>√(|U|²+2k)</code>）、ケース C の無次元化基準風速、風向カバレッジの 3 点</b>を揃えて比較すると、ケース A・B・C・D（同一物理量の熱線および 3 風向全体）・E（建設後 SW）で本サイトの方が RMSE・相関係数 r・±25 % 以内（hit rate）とも優位である。ケース F（NNW のみ比較可能）は測点の高さ基準によって優劣が分かれる（地盤面基準 <code>agl</code> では本サイト優位、発表 z 座標そのまま <code>literal</code> では、風洞はほぼ並び、現地は Eddy3D 優位）。</p>
 </div>
 <p>ただし、同じ <code>realizable k-ε</code> 同士で比べるとケース A・B ともに両者の RMSE はほぼ互角であり（ケース A: 0.1645 vs 0.1616、ケース B: 0.1606 vs 0.1505）、精度差の主因は本サイトで乱流モデル比較のうえ代表モデル（標準 k-ε・KL k-ε）を選定したこと、実測の接近流プロファイルを直接流入境界に与えたこと、および直交格子・収束判定の管理にある。</p>
 
@@ -119,7 +119,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <p><code>aij.eddy3d.com</code> は、Kikumoto et al. (2026) が整備した AIJ 市街地風環境ベンチマーク（ケース A〜M）の実験値を単一スキーマ・SI 単位系に整理したうえで、Eddy3D 実装の複数ソルバー（OpenFOAM 12 <code>realizable k-ε</code> 基準ラン、OpenLB、FluidX3D、ML 予測モデル、およびコミュニティ投稿ラン）を自動採点する公開 API である。</p>
 
 <div class="scroller"><table><caption>表 2　比較対象の仕様</caption><thead><tr><th>項目</th><th>本サイト（過去検証）</th><th>aij.eddy3d.com（Eddy3D 公開検証）</th></tr></thead><tbody>
-<tr><td>参照リビジョン</td><td>ケース A・B 版 2.5、C・D 版 3.4、E 版 2.6、F 版 3.2（2026-10-28）</td><td>API Release <code>3.12.0</code>（2026-11-29、schema 2.7.0）</td></tr>
+<tr><td>参照リビジョン</td><td>ケース A・B 版 2.5、C・D 版 3.4、E 版 2.6、F 版 3.2（2026-10-28）。A・B・F はその後に改まった（新しい値は 3.7 節）</td><td>API Release <code>3.12.0</code>（2026-11-29、schema 2.7.0）</td></tr>
 <tr><td>基準ソルバー・乱流モデル</td><td>OpenFOAM v2606 (ESI) <code>simpleFoam</code><br>ケース A・C・D・E・F：標準 k-ε、B：KL k-ε（A・B は 8 種比較）</td><td>OpenFOAM 12 <code>simpleFoam</code>（Eddy3D Outdoor）<br>A〜F 基準ラン：<code>realizable k-ε</code> 固定（ほか LBM・ML 等）</td></tr>
 <tr><td>流入境界条件</td><td>接近流の<b>実測分布</b>を直接入力（全ケース）</td><td>基準ランは実測への<b>対数則フィット</b>（感度ランで実測流入も一部実施）</td></tr>
 <tr><td>風向カバレッジ</td><td>ケース E：<b>8 方位</b>（別報 W02 で 16 方位）／ ケース F：<b>16 方位</b>（風洞 12・現地 16）</td><td>ケース E：<b>SW の 1 方位のみ</b> ／ ケース F：<b>NNW の 1 方位のみ</b></td></tr>
@@ -148,7 +148,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <tr><td><b>ケース D（サーミスタ）</b><br>3 風向合計 |U|</td><td class="num">198</td><td>RMSE / Bias / r / ±25% / FAC2</td><td><span class="good">0.1475</span> / -0.1064 / <span class="good">0.855</span> / <span class="good">58%</span> / <span class="good">84%</span></td><td>0.1493 / <span class="good">-0.0890</span> / 0.824 / 57.6% / 76.8%</td><td><span class="good">本サイト優位</span></td></tr>
 <tr><td><b>ケース E</b><br>新潟・建設後 SW のみ |U|</td><td class="num">78/80</td><td>RMSE / Bias / r / HR (W=0.06)</td><td><span class="good">0.1867</span> / <span class="good">-0.132</span> / <span class="good">0.872</span> / <span class="good">45 %</span>（78 点）</td><td>0.2049 / -0.1444 / 0.834 / 30.8 %（78 点）</td><td><span class="good">本サイト優位</span></td></tr>
 <tr><td><b>ケース F（agl：5 m 下げ）</b><br>新宿 NNW のみ 風洞 / 現地 |U|</td><td class="num">33/13</td><td>風洞 RMSE / Bias / r / HR (W=0.06)<br>現地 RMSE / Bias / r / HR (W=0.06)</td><td><span class="good">0.0834</span> / <span class="good">-0.0385</span> / 0.875 / <span class="good">61 %</span><br><span class="good">0.0844</span> / <span class="good">-0.0422</span> / <span class="good">0.873</span> / 38 %</td><td>0.0934 / -0.0658 / <span class="good">0.894</span> / 48.5 %<br>0.0951 / -0.0602 / 0.866 / 38.5 %</td><td><span class="good">agl は本サイト優位</span></td></tr>
-<tr><td><b>ケース F（literal：z のまま）</b><br>新宿 NNW のみ 風洞 / 現地 |U|</td><td class="num">33/13</td><td>風洞 RMSE / 現地 RMSE</td><td>0.0832 / 0.0913</td><td><span class="good">0.0742</span> / <span class="good">0.0809</span></td><td><span class="warn">literal は Eddy3D 優位</span></td></tr>
+<tr><td><b>ケース F（literal：z のまま）</b><br>新宿 NNW のみ 風洞 / 現地 |U|</td><td class="num">33/13</td><td>風洞 RMSE / 現地 RMSE</td><td>0.0832 / 0.0913</td><td><span class="good">0.0742</span> / <span class="good">0.0809</span></td><td><span class="warn">literal は Eddy3D 優位</span>（いまの版では風洞はほぼ並ぶ、3.7 節）</td></tr>
 </tbody></table></div>
 <p class="capnote">ケース A・B は主流速成分 U/U_H（全点）の比較。ケース C の本サイト RMSE・Bias は原報値（U(0.02 m)=2.434 m/s 基準）に 2.434/3.654 を乗じて U_H 基準に換算したもの。ケース E の Eddy3D 欄は比較条件を揃えるため本サイトと共通の 78 点で再計算した値（全 80 点でも RMSE 0.2059、r 0.835、HR 31.2 %）。</p>
 
@@ -208,7 +208,16 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <tr><td><code>literal</code>（z のまま）・風洞</td><td class="num">33</td><td>RMSE / Bias / r / HR (W=0.06)</td><td>0.0832 / — / — / —</td><td><b>0.0742</b> / -0.0400 / 0.906 / 66.7%</td><td>0.0644 / -0.0187 / 0.912 / 84.8%</td></tr>
 <tr><td><code>literal</code>（z のまま）・現地</td><td class="num">13</td><td>RMSE / Bias / r / HR (W=0.06)</td><td>0.0913 / — / — / —</td><td><b>0.0809</b> / -0.0304 / 0.860 / 46.2%</td><td>0.0718 / -0.0069 / 0.873 / 76.9%</td></tr>
 </tbody></table></div>
-<p class="capnote"><code>agl</code> では風洞・現地とも本サイトの RMSE・Bias が小さく、<code>literal</code> では Eddy3D の方が低い。ただし本サイトが 16 風向すべてを解いて明らかにしたとおり、<b>NNW は全 16 風向中で最も RMSE が小さい「易しい方位」（0.0844）</b>であり、風上に超高層棟が並ぶ南寄り・東寄り（NE の現地 RMSE 0.2213、SSE の風洞 RMSE 0.2168）では大幅に外れる。NNW の 1 方位だけで新宿副都心全体の精度を評価してはならない。</p>
+<p class="capnote"><code>agl</code> では風洞・現地とも本サイトの RMSE・Bias が小さく、<code>literal</code> では Eddy3D の方が低い（いずれも本サイトは版 3.2 の値。いまの版 3.3 の値は 3.7 節）。ただし本サイトが 16 風向すべてを解いて明らかにしたとおり、<b>NNW は全 16 風向中で最も RMSE が小さい「易しい方位」（0.0844）</b>であり、風上に超高層棟が並ぶ南寄り・東寄り（NE の現地 RMSE 0.2213、SSE の風洞 RMSE 0.2168）では大幅に外れる。NNW の 1 方位だけで新宿副都心全体の精度を評価してはならない。</p>
+
+<h3>3.7 計算し直した版（ケース A・B 版 2.6、ケース F 版 3.3）の値</h3>
+<p>本サイトのケース A・B・F は、解析領域を AIJ ガイドラインの目安を満たす大きさに広げて計算し直した。<b>3.1・3.2・3.6 節と図の本サイトの値は、その前の版のものである。</b>いまの版の値は次のとおり。</p>
+<ul>
+<li><b>ケース A・B</b>：代表モデルの U の RMSE は、A（標準 k-ε）が 0.1351 → 0.1356、B（KL k-ε）が 0.1094 → 0.1090。<code>realizable k-ε</code> 同士では A が 0.1653（Eddy3D 0.1616）、B が 0.1601（同 0.1505）。<b>結論は変わらない。</b></li>
+<li><b>ケース F（NNW、<code>agl</code>）</b>：RMSE は風洞 0.0834 → 0.0778（Eddy3D 0.0934）、現地 0.0844 → 0.0902（同 0.0951）。本サイトの方が小さいが、現地の差は縮まった。相関係数は風洞 0.901（同 0.894）、現地 0.847（同 0.866）。</li>
+<li><b>ケース F（NNW、<code>literal</code>）</b>：RMSE は風洞 0.0832 → 0.0727（Eddy3D 0.0742）でほぼ並び、現地 0.0913 → 0.0914（同 0.0809）は Eddy3D の方が小さい。</li>
+</ul>
+<p class="capnote">前の版は凍結版に残してある：<a href="../aij-caseA/v2.5/">ケース A 版 2.5</a>、<a href="../aij-caseB/v2.5/">ケース B 版 2.5</a>、<a href="../aij-caseF/v3.2/">ケース F 版 3.2</a>。ケース F は領域と格子を同時に替えたので、値の動きを領域だけの影響とは読めない。</p>
 
 <h2 id="s4">4. 精度差はどこから来ているか</h2>
 <p>ケース A・B で乱流モデル別に分解すると、精度差の理由がはっきり見える。</p>
@@ -236,7 +245,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 
 <h2 id="s6">6. 結論と留意事項</h2>
 <ul>
-<li><b>精度の比較結果</b>：同じ評価量（<code>|U|</code>）・同じ無次元化基準・同じ風向条件に揃えて照合した結果、ケース A・B・C・D（熱線・全体）・E（SW）では本サイトの過去検証の方が明確に高い精度を示している。ケース F（NNW）は <code>agl</code> で本サイト優位、<code>literal</code> で Eddy3D 優位となる。</li>
+<li><b>精度の比較結果</b>：同じ評価量（<code>|U|</code>）・同じ無次元化基準・同じ風向条件に揃えて照合した結果、ケース A・B・C・D（熱線・全体）・E（SW）では本サイトの過去検証の方が明確に高い精度を示している。ケース F（NNW）は <code>agl</code> で本サイト優位、<code>literal</code> では風洞がほぼ並び、現地は Eddy3D 優位となる（3.7 節）。</li>
 <li><b>適用範囲と限界</b>：Eddy3D の公開検証はケース E・F が各 1 方位のみであり、他の風向や、Eddy3D が扱うケース G〜M（樹木帯・拡散・非定常・非等温）については本照合の対象外である。また本サイトの各報告書はトップページ記載の通り条件見直し途上の公開記録であり、確定版ではない。</li>
 <li><b>データの非再配布</b>：本報告書には第三者の実験生データ・座標テーブルは含めていない。Eddy3D 側の指標は公開 API（CC BY 4.0）の検証ペア結果から集計値のみを算出して引用した。</li>
 </ul>
@@ -246,7 +255,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <li>Eddy3D-Dev: <i>AIJ Urban Wind Environment Benchmark — Cleaned Data &amp; Validation API</i>, Release <code>3.12.0</code> (2026-11-29), <a href="https://aij.eddy3d.com/" target="_blank" rel="noopener">https://aij.eddy3d.com/</a> / GitHub <code>Eddy3D-Dev/AIJ-Data-Validation</code>（CC BY 4.0）。</li>
 <li>Kikumoto, H., Okaze, T., Yoshie, R., Tachibana, T., Ishihara, T., Nonomura, Y., Kiyota, N., Kondo, H., Mochida, A., Tominaga, Y. (2026). Comprehensive Experimental Database for Validating CFD Simulations in Urban Wind Environment: Benchmark Cases Curated by the Architectural Institute of Japan. <i>Japan Architectural Review</i> 9(1), e70083. <code>doi:10.1002/2475-8876.70083</code></li>
 <li>Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T., Yoshikawa, M., Shirasawa, T. (2008). AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings. <i>J. Wind Eng. Ind. Aerodyn.</i> 96, 1749–1761. <code>doi:10.1016/j.jweia.2008.02.058</code></li>
-<li>本サイト過去検証報告書：<a href="../aij-caseA/">ケース A（版 2.5）</a>、<a href="../aij-caseB/">ケース B（版 2.5）</a>、<a href="../aij-caseC/">ケース C（版 3.4）</a>、<a href="../aij-caseD/">ケース D（版 3.4）</a>、<a href="../aij-caseE/">ケース E（版 2.6）</a>、<a href="../aij-caseF/">ケース F（版 3.2）</a>、<a href="../metrics/">検証指標の考え方（版 1.2）</a>。</li>
+<li>本サイト過去検証報告書：<a href="../aij-caseA/v2.5/">ケース A（版 2.5）</a>、<a href="../aij-caseB/v2.5/">ケース B（版 2.5）</a>、<a href="../aij-caseC/">ケース C（版 3.4）</a>、<a href="../aij-caseD/">ケース D（版 3.4）</a>、<a href="../aij-caseE/">ケース E（版 2.6）</a>、<a href="../aij-caseF/v3.2/">ケース F（版 3.2）</a>、<a href="../metrics/">検証指標の考え方（版 1.2）</a>。</li>
 </ol>
 
 <h2 id="s__">付録　図表一覧</h2>
@@ -267,7 +276,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <li>データセットの注意点と両者の対応状況</li>
 </ol>
 
-<div class="sig"><div>文書番号 CFD-AIJ-CMP-001 ／ 版 1.0 ／ 発行 2026-12-18</div><div>Eddy3D 側の指標は aij.eddy3d.com API Release 3.12.0 の公開ペア CSV・JSON から Python スクリプトにより機械的に再計算した。</div></div>
+<div class="sig"><div>文書番号 CFD-AIJ-CMP-001 ／ 版 1.1 ／ 発行 2026-12-20</div><div>Eddy3D 側の指標は aij.eddy3d.com API Release 3.12.0 の公開ペア CSV・JSON から Python スクリプトにより機械的に再計算した。</div></div>
 </div>
 </body>
 </html>

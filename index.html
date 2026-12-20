@@ -192,14 +192,14 @@ footer strong{color:var(--ink);font-weight:600}
       <span>
         <span class="head">
           <span class="title">ケース A — 1:1:2 単体角柱</span>
-          <span class="key">RMSE 0.1351</span>
+          <span class="key">RMSE 0.1356</span>
         </span>
         <p class="desc">
           風速と乱流エネルギーを 186 点で照合。乱流モデル 8 種を同じ格子・同じ停止基準で解き、
           <strong>収束したものと打ち切ったものを分けて</strong>載せています。
           打ち切った 1 種は非定常計算で確かめ、後流が周期 0.24 秒で振れ続けることを示しました。
         </p>
-        <p class="src">風洞実験 &middot; Meng &amp; Hibi (1998)　｜　406,322 セル・格子 3 通り・Re 24,000</p>
+        <p class="src">風洞実験 &middot; Meng &amp; Hibi (1998)　｜　478,784 セル・格子 3 通り・Re 24,000</p>
       </span>
     </a></li>
 
@@ -208,13 +208,13 @@ footer strong{color:var(--ink);font-weight:600}
       <span>
         <span class="head">
           <span class="title">ケース B — 1:4:4 板状建物</span>
-          <span class="key">RMSE 0.1094</span>
+          <span class="key">RMSE 0.1090</span>
         </span>
         <p class="desc">
           224 点で照合。ケース A と同じ 8 種・同じ手順で解き、形状比が変わったときに
           モデルの順位がどう動くかを見ています。<strong>最もよく合ったのは KL k-&epsilon;</strong>です。
         </p>
-        <p class="src">風洞実験 &middot; Miyazaki &amp; Tominaga (2003)　｜　680,916 セル・格子 3 通り・Re 72,000</p>
+        <p class="src">風洞実験 &middot; Miyazaki &amp; Tominaga (2003)　｜　756,336 セル・格子 3 通り・Re 72,000</p>
       </span>
     </a></li>
 
@@ -274,7 +274,7 @@ footer strong{color:var(--ink);font-weight:600}
         </span>
         <p class="desc">
           同じ 13 地点を風洞実験と現地観測の 2 種類の測器で測っているケース。現地観測の 16 風向すべてを解いています。
-          <strong>版 3.0：風の強い場所の順位は実用になりますが、風速は全体に 17〜18 % 低く出ます。乱流モデルを替えても一致は変わりません。</strong>
+          <strong>版 3.3：風の強い場所の順位は実用になりますが、風速は全体に 25〜26 % 低く出ます。乱流モデルを替えても一致は変わりません。</strong>
         </p>
         <p class="src">風洞実験 ＋ 現地観測　｜　実市街地</p>
       </span>
@@ -288,9 +288,9 @@ footer strong{color:var(--ink);font-weight:600}
         </span>
         <p class="desc">
           高さ 7 m の松の列を風の抵抗の項で表し（2 次元）、樹木の風下の風速と乱れを実測と照合しました。
-          <strong>版 1.0：樹木の風下の風を速く出し（偏り +0.159、hit rate 0.32）、乱れも全点で大きく出ます。樹木の乱れの項を足した比べの計算は hit rate 0.71 まで近づきます。</strong>
+          <strong>版 1.1：樹木の風下の風を速く出し（偏り +0.158、hit rate 0.32）、乱れも全点で大きく出ます。樹木の乱れの項を足した比べの計算は hit rate 0.71 まで近づきます。</strong>
         </p>
-        <p class="src">実測 &middot; ガイドブックのデータベース　｜　32,591 セル（2 次元）・標準 k-&epsilon;・定常 RANS</p>
+        <p class="src">実測 &middot; ガイドブックのデータベース　｜　34,684 セル（2 次元）・標準 k-&epsilon;・定常 RANS</p>
       </span>
     </a></li>
     <li><a class="item" href="aij-caseH/">
@@ -722,10 +722,10 @@ footer strong{color:var(--ink);font-weight:600}
       <span>
         <span class="head">
           <span class="title">自作ソルバーと OpenFOAM の比較検証（樹木の抵抗の項）</span>
-          <span class="key">差の RMS 4.1 × 10<sup>&minus;6</sup></span>
+          <span class="key">差の RMS 4.9 × 10<sup>&minus;6</sup></span>
         </span>
         <p class="desc">
-          樹木を風の抵抗の項で表した流れ（ケース G）を、同じ格子・同じ条件で QuickStart と OpenFOAM で解いた。標準 k-&epsilon; と KL では全セルの風速の差が U<sub>H</sub> の 4.1 × 10<sup>&minus;6</sup>、SST でも測点の差は実測との外れの約 1/45。
+          樹木を風の抵抗の項で表した流れ（ケース G）を、同じ格子・同じ条件で QuickStart と OpenFOAM で解いた。標準 k-&epsilon; と KL では全セルの風速の差が U<sub>H</sub> の 4.9 × 10<sup>&minus;6</sup> 以下、SST でも測点の差は実測との外れの約 1/45。
           <strong>照合の結論はどちらのソルバーでも同じです。</strong>
         </p>
         <p class="src">AIJ ケース G &middot; 実測　｜　QuickStart と OpenFOAM v2606・3 つの乱流モデル</p>
