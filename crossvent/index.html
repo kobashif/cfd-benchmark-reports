@@ -165,10 +165,10 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
     <p>読み取り誤差は ±0.002 と見積もる。実験比に換算すると約 ±4 ポイント
     振れる。CFD の値そのもの（計算結果）は訂正していない。</p>
     <p><strong>どこに影響したか。</strong>実験値を使っている箇所だけである&mdash;
-    第 1 編の<strong>通風量の比較（表 8・図 4）</strong>、
-    <strong>読み取り誤差の見積り（表 15）</strong>、
-    実験値から逆算する量である<strong>流量係数（表 18）</strong>と
-    <strong>必要な &Delta;C<sub>p</sub>（表 21）</strong>。
+    第 1 編の<strong>通風量の比較（表 15・図 5）</strong>、
+    <strong>読み取り誤差の見積り（表 18）</strong>、
+    実験値から逆算する量である<strong>流量係数（表 21）</strong>と
+    <strong>必要な &Delta;C<sub>p</sub>（表 24）</strong>。
     <strong>計算値だけを示す表と図（格子収束・反復収束・流れ場の構造・
     数値設定の比較）は影響を受けていない。</strong>
     計算をやり直していないので、CFD 側の数値は版 0.9 と同じである。</p>
@@ -191,7 +191,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
     </table>
   </div>
   <p>通風量は Q/(U<sub>H</sub>H²)。軒高 H = 0.15 m、軒高風速 U<sub>H</sub> = 7.0 m/s で無次元化。
-    風洞実験値は書籍掲載図からの目視読み取りで、±0.0015 の読み取り誤差を含む。</p>
+    風洞実験値は書籍掲載図からの目視読み取りで、±0.002 の読み取り誤差を含む。</p>
   <p>実験値は図 4.5.10 の実験曲線から読み取り、
     <code>data/fig4_5_10_experiment.csv</code> に記録した。
     22.5° と 67.5° は曲線上の測点の間にあるため線形補間である。
@@ -210,10 +210,10 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
     風上開口の α が 15% 落ち、正味では実験との差が広がった（<a href="numerics.html">第 2 編</a>）。
     <strong>ΔC<sub>p</sub> と α は独立に調整できない。</strong></li>
     <li>幾何相似な格子族（560,500 / 174,048 / 66,528 セル）で格子収束を評価すると、
-    見かけの次数 1.607、<strong>GCI は 1.5 〜 3.7%</strong>（<a href="grid-convergence.html#s4">第 1 編 &sect;4・表 9〜11</a>）。
+    見かけの次数 1.607、<strong>GCI は 1.5 〜 3.7%</strong>（<a href="grid-convergence.html#s3">第 1 編 &sect;3.3・表 10〜12</a>）。
     実験との乖離 13.4% とは桁が異なり、
     <strong>乖離を格子解像度で説明することはできない</strong>と確定した。
-    壁面近傍だけを細分した格子族では次数が 0.17 にとどまり、外挿できなかった（同 &sect;4）。</li>
+    壁面近傍だけを細分した格子族では次数が 0.17 にとどまり、外挿できなかった（同 &sect;3.3）。</li>
     <li>乱流モデルと離散化を 2 × 2 で分離すると、
     <strong>通風量を決めるのは乱流モデル</strong>で、離散化スキームの寄与は 0.1 〜 0.4%。
     ただし<strong>屋根の剥離泡は 1 次風上だけでも 4 分の 3 が消える</strong>。
@@ -251,7 +251,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
     <p>
       <strong>本検証は進行中です。</strong>実験値との乖離を
       「開口部ではなく外部圧力場」まで絞り込み、必要な補正量を定量化しました。
-      反復誤差（<a href="grid-convergence.html#s3">第 1 編 &sect;3</a>）、格子誤差（GCI 1.5 〜 3.7%・同 &sect;4）、離散化スキーム（0.1 〜 0.4%・<a href="numerics.html">第 2 編</a>）、
+      反復誤差（<a href="grid-convergence.html#s3">第 1 編 &sect;3.1</a>）、格子誤差（GCI 1.5 〜 3.7%・同 &sect;3.3）、離散化スキーム（0.1 〜 0.4%・<a href="numerics.html">第 2 編</a>）、
       開口部の流量係数、計算領域・閉塞率のいずれも除外できています。
       計算領域は AIJ 推奨を超える大きさまで広げて検証しましたが、
       ΔC<sub>p</sub> は上がらず、むしろ低下しました。
@@ -280,7 +280,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
   <div>出典: 空気調和・衛生工学会 編『はじめての環境・設備設計シミュレーション
   CFDガイドブック』オーム社、平成29年11月30日 第1版第1刷、ISBN 978-4-274-22153-8。
   該当箇所は第4章 4.5節。風洞実験値は同書掲載図からの目視読み取りで、
-  ±0.0015 の読み取り誤差を含みます。図表はすべて本検証で新たに作成したものです。</div>
+  ±0.002 の読み取り誤差を含みます。図表はすべて本検証で新たに作成したものです。</div>
   <div>収束判定は日本建築学会「実務者のための建築物・市街地風環境評価のための
   CFD ガイドブック」§7.1 に準拠。しきい値 1.0% は同ガイドブックの規定値ではなく
   本検証で設定した値です。</div>
