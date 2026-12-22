@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>通風ベンチマークの CFD 検証 — CFD-VENT-001 版 1.3</title>
+<title>通風ベンチマークの CFD 検証 — CFD-VENT-001 版 1.4</title>
 <!-- seo:start -->
 <meta name="description" content="通風ベンチマークを OpenFOAM で解き、反復収束・格子収束（GCI）・乱流モデル・計算領域の影響を順に切り分けて、4 風向の通風量を風洞実験と比べた報告書。">
 <link rel="canonical" href="https://kobashif.github.io/cfd-benchmark-reports/crossvent/grid-convergence.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="風と空気の CFD ベンチマーク">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="通風ベンチマークの CFD 検証 — CFD-VENT-001 版 1.3">
+<meta property="og:title" content="通風ベンチマークの CFD 検証 — CFD-VENT-001 版 1.4">
 <meta property="og:description" content="通風ベンチマークを OpenFOAM で解き、反復収束・格子収束（GCI）・乱流モデル・計算領域の影響を順に切り分けて、4 風向の通風量を風洞実験と比べた報告書。">
 <meta property="og:url" content="https://kobashif.github.io/cfd-benchmark-reports/crossvent/grid-convergence.html">
 <meta property="og:image" content="https://kobashif.github.io/cfd-benchmark-reports/thumbs/crossvent.jpg">
@@ -100,7 +100,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <div class="vol">第1編</div>
 <h1>通風ベンチマークの CFD 検証</h1>
 <p class="sub">反復収束・格子収束・流れ場の妥当性確認</p>
-<dl><dt>文書番号</dt><dd>CFD-VENT-001</dd><dt>版数</dt><dd>1.3</dd><dt>発行日</dt><dd>2026-12-22</dd><dt>解析コード</dt><dd>OpenFOAM v2606 (ESI) / simpleFoam</dd><dt>照合データ</dt><dd>風洞実験（空気調和・衛生工学会 CFD ガイドブック 4.5 節）</dd><dt>対象</dt><dd>通風（等温）、風向 0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</dd></dl>
+<dl><dt>文書番号</dt><dd>CFD-VENT-001</dd><dt>版数</dt><dd>1.4</dd><dt>発行日</dt><dd>2026-12-22</dd><dt>解析コード</dt><dd>OpenFOAM v2606 (ESI) / simpleFoam</dd><dt>照合データ</dt><dd>風洞実験（空気調和・衛生工学会 CFD ガイドブック 4.5 節）</dd><dt>対象</dt><dd>通風（等温）、風向 0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</dd></dl>
 <div class="series"><b>本報告書はシリーズの一編です。</b> <a href="index.html">第0編 通風ベンチマークの CFD 検証</a> ／ <a href="numerics.html">第2編 数値設定が通風解析に与える影響</a> ／ <a href="videos.html">第3編 流れ場の動画</a> ／ <a href="ldsm.html">第4編 局所相似モデルとの照合</a></div>
 </div>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#s0">0. 要旨</a></li><li><a href="#s1">1. 業務概要</a></li><li><a href="#s2">2. 解析条件</a></li><li><a href="#s3">3. 検証（Verification）</a></li><li><a href="#s4">4. 流入条件の再現性</a></li><li><a href="#s5">5. 妥当性確認（Validation）</a></li><li><a href="#s6">6. 乱流モデルの影響</a></li><li><a href="#s7">7. 非定常解析の適用性</a></li><li><a href="#s8">8. 流れ場の可視化</a></li><li><a href="#s9">9. 通風量の予測について何が言えるか</a></li><li><a href="#s10">10. 結論</a></li><li><a href="#s11">11. 適用範囲および留意事項</a></li><li><a href="#s12">12. 参考文献</a></li><li><a href="#sA">付録 A　計算条件書</a></li><li><a href="#sB">付録 B　改訂履歴</a></li><li><a href="#sC">付録 C　図表一覧</a></li></ol></nav>
@@ -1328,15 +1328,11 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
     いずれの風向でも確認できる。</figcaption>
   </figure>
 <h4>動画で見る</h4>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw00_xz.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 1　鉛直断面 y/H = 0 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 0°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw22p5_xz.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 2　鉛直断面 y/H = 0 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 22.5°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw45_xz.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 3　鉛直断面 y/H = 0 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 45°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw67p5_xz.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 4　鉛直断面 y/H = 0 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 67.5°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw00_xy.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 5　水平断面 z/H = 0.5 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 0°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw22p5_xy.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 6　水平断面 z/H = 0.5 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 22.5°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw45_xy.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 7　水平断面 z/H = 0.5 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 45°）</figcaption></figure>
-<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw67p5_xy.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 8　水平断面 z/H = 0.5 の風圧係数（塗り）と流線（色が風速）、粒の動き（風向 67.5°）</figcaption></figure>
-<p>粒は、計算した定常の速度の場の面内の成分に乗せて動かしたもの（質量なし）で、時間の変化を解いたものではない。色は 4 風向で共通の目盛り。3 次元の流管の動画は<a href="videos.html">第3編</a>にある。</p>
+<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw00_flow4.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 1　風向 0° の流れ。平面（z/H = 0.5）と縦の断面（y/H = 0）、下段は室内の拡大。塗りは風速比 |U|/U<sub>H</sub>（3 成分）、矢印は面内の風</figcaption></figure>
+<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw22p5_flow4.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 2　風向 22.5° の流れ。平面（z/H = 0.5）と縦の断面（y/H = 0）、下段は室内の拡大。塗りは風速比 |U|/U<sub>H</sub>（3 成分）、矢印は面内の風</figcaption></figure>
+<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw45_flow4.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 3　風向 45° の流れ。平面（z/H = 0.5）と縦の断面（y/H = 0）、下段は室内の拡大。塗りは風速比 |U|/U<sub>H</sub>（3 成分）、矢印は面内の風</figcaption></figure>
+<figure><video controls loop muted playsinline preload="metadata" style="width:100%;height:auto;display:block"><source src="assets/video/yaw67p5_flow4.mp4" type="video/mp4">お使いのブラウザは動画の再生に対応していません。</video><figcaption>動画 4　風向 67.5° の流れ。平面（z/H = 0.5）と縦の断面（y/H = 0）、下段は室内の拡大。塗りは風速比 |U|/U<sub>H</sub>（3 成分）、矢印は面内の風</figcaption></figure>
+<p>矢印は、計算した定常の速度の場の面内の成分に乗せて動かしたもので、時間の変化を解いたものではない。向きは流れ、長さは速さ（弱い風は最大 2 倍に伸ばした）。黒は前面で分かれる風・剥離と逆流の渦・開口と室内を通る風、灰色は通り抜ける風。室内の拡大は色の目盛りを 0〜0.6 に変え、外より遅く再生している。色の目盛りは 4 風向で共通。動画は、第1編の A 設定と同じ格子・同じ条件を OpenFOAM v1912 で解き直した場から作った（3,000 反復、45° だけ 6,000 反復）。通風量 Q/(U<sub>H</sub>H²) は 0° 0.03672、22.5° 0.03663、45° 0.02924、67.5° 0.02545 で、本報告の値（v2606、20,000 反復）との差は +0.2 %・−0.3 %・+0.1 %・−0.2 %。<b>本報告の数値は v2606 の計算のままで、変えていない</b>。3 次元の流管の動画は<a href="videos.html">第3編</a>にある。</p>
 <h3>8.2 流管断面の全圧</h3>
 <p>
     風上開口の外周を通る流線 28 本を逆時間積分で追跡し、断面内の全圧
@@ -1551,11 +1547,11 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 
 </div>
 <h2 id="sB">付録 B　改訂履歴</h2>
-<div class="scroller"><table><caption>表 36　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">0.9</td><td>&mdash;</td><td>初版。図 4.5.10 からの実験値の読み取りに誤りがあり<b>破棄</b></td></tr><tr><td class="num">1.0</td><td class="num">2026-08-23</td><td>実験値を読み直して全編を訂正。訂正の経緯は本文に残している</td></tr><tr><td class="num">1.1</td><td class="num">2026-08-24</td><td>受託解析報告書の体裁に統一（表紙・改訂履歴・目次・図表一覧・適用範囲・奥付を追加）。<b>数値および本文の記述は変更していない</b></td></tr><tr><td class="num">1.2</td><td class="num">2026-12-06</td><td>章立てをケース F（docs の決まり）にそろえ、節の番号を付け直した（版 1.1 の節は消さずに移した。移し先は各節の見出しに書く）。足したもの：開口の局所の流れの診断（8.3 節）、定常のまま乱流モデルを 2 つ足した比べ（6.2 節）、通風量の誤差と不確かさ（5.3.1 節）、到達状態の表と通風量の履歴の図（3.1 節）、位相による振れ（3.2 節）、流入の分布（4 章）、指標の定義・hit rate・水準と分布の表（5.1〜5.3 節）、非定常解析（7 章）、通風量の予測について何が言えるか（9 章）、参考文献（12 章）、計算条件書（付録 A）。直したもの：実験値の読み取りの誤差を ±0.0015 から ±0.002 に（表 15 の注・11 章）、22.5° の実験比 −13.3 % を −13.4 % に（表 15）。<b>版 1.1 のほかの数値は変えていない</b>。版 1.1 の全文は<a href="v1.1/grid-convergence.html">凍結版</a>に残す</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-22</td><td>流れ場の章に、図 8・9 と同じ計算の動画 8 本を加えた。数値と本文の結論は変えていない</td></tr></tbody></table></div>
+<div class="scroller"><table><caption>表 36　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">0.9</td><td>&mdash;</td><td>初版。図 4.5.10 からの実験値の読み取りに誤りがあり<b>破棄</b></td></tr><tr><td class="num">1.0</td><td class="num">2026-08-23</td><td>実験値を読み直して全編を訂正。訂正の経緯は本文に残している</td></tr><tr><td class="num">1.1</td><td class="num">2026-08-24</td><td>受託解析報告書の体裁に統一（表紙・改訂履歴・目次・図表一覧・適用範囲・奥付を追加）。<b>数値および本文の記述は変更していない</b></td></tr><tr><td class="num">1.2</td><td class="num">2026-12-06</td><td>章立てをケース F（docs の決まり）にそろえ、節の番号を付け直した（版 1.1 の節は消さずに移した。移し先は各節の見出しに書く）。足したもの：開口の局所の流れの診断（8.3 節）、定常のまま乱流モデルを 2 つ足した比べ（6.2 節）、通風量の誤差と不確かさ（5.3.1 節）、到達状態の表と通風量の履歴の図（3.1 節）、位相による振れ（3.2 節）、流入の分布（4 章）、指標の定義・hit rate・水準と分布の表（5.1〜5.3 節）、非定常解析（7 章）、通風量の予測について何が言えるか（9 章）、参考文献（12 章）、計算条件書（付録 A）。直したもの：実験値の読み取りの誤差を ±0.0015 から ±0.002 に（表 15 の注・11 章）、22.5° の実験比 −13.3 % を −13.4 % に（表 15）。<b>版 1.1 のほかの数値は変えていない</b>。版 1.1 の全文は<a href="v1.1/grid-convergence.html">凍結版</a>に残す</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-22</td><td>流れ場の章に、図 8・9 と同じ計算の動画 8 本を加えた。数値と本文の結論は変えていない</td></tr><tr><td class="num">1.4</td><td class="num">2026-12-22</td><td>動画 8 本を、風向ごとに 1 本、計 4 本に作り直した。粒をやめて矢印にし、塗りを風圧係数から風速比に替え、室内の拡大を足した。数値と本文の結論は変えていない。版 1.3 は<a href="v1.3/grid-convergence.html">凍結版</a>に残す</td></tr></tbody></table></div>
 <h2 id="sC">付録 C　図表一覧</h2>
 <p><b>図</b></p><ol><li>解析領域（平面と立面）</li><li>計算の格子（メッシュ）</li><li>通風量の反復の履歴（格子 C、k-ω SST・QUICK）</li><li>与えた流入の分布（流入境界、鉛直 52 点の表）</li><li>通風量 Q/(UHH²) の比較</li><li>4 風向の通風量の水準と許容の幅</li><li>乱流モデルを替えた 4 ケースの通風量の反復の履歴（風向 0°、格子 C、QUICK・SIMPLE）</li><li>y/H = 0 鉛直断面（開口軸）</li><li>z/H = 0.5 水平断面（開口中心高さ）</li><li>開口の流入角 θ と流量係数 α（k-ω SST・QUICK、4 風向）</li></ol><p><b>表</b></p><ol><li>結論の表（項目ごとに分け、合否を 1 つにまとめない）</li><li>検証の全体像</li><li>建物寸法は書籍 図 4.5.2 と一致（軒高 H = 0.15 m を 1 とした無次元）</li><li>無次元化の規約</li><li>細分は一様ではなく、建物壁面・屋根端・開口縁の δ のみを細かくしている</li><li>流入条件と数値設定</li><li>反復収束の判定（AIJ &amp;sect;7.1）</li><li>到達状態（格子 C、4 風向）</li><li>通風量 Q/(U H H²)</li><li>細分比 r = 1.322（B→C）/ 1.132（A→B）</li><li>風向 0°</li><li>Celik et al. (2008) / ASME V&amp;amp;V 20 の手順</li><li>反復誤差は前半（反復 2,000〜10,000）と後半（10,000〜20,000）の代表値の差で評価した</li><li>hit rate（VDI 3783 Blatt 9 の考え方</li><li>風洞実験値は印刷図からの目視読み取りで、通風量 ±0.002・風向角 ±2°（版 1.2 で ±0.0015 から直した</li><li>水準と分布を分けた表（4 風向、通風量）</li><li>4 風向の通風量の誤差（Q/(U H H²)）</li><li>通風量の不確かさの内訳（風向 0°）</li><li>ΔC p は z/H = 0.5 断面で、開口幅の範囲について壁面外側 2 セル分を平均した値</li><li>自然換気式は CFD が与える ΔC p に標準的な α を組み合わせて算出した</li><li>逆算した流量係数</li><li>室内静圧を直接測って分離した風上・風下開口の流量係数と、風上側の損失分担</li><li>0°、中心線 (y = 0, z/H = 0.5) に沿った全圧 C pt = (p + |U|²/2)/(U H ²/2)</li><li>実測した &amp;alpha; を固定したまま実験値の通風量を再現するのに必要な &amp;Delta;Cp と、CFD の不足量</li><li>風向 0°、EDGE = H/30、k-ω SST / QUICK / SIMPLE、各 20,000 反復</li><li>風向 0°</li><li>乱流モデルと離散化を替えた比較ケースの設定</li><li>ε は ε = C μ kω（C μ = 0.09）で k-ω SST 版の流入条件から換算した</li><li>定常のまま乱流モデルを替えた 4 ケース（風向 0°、格子 C、QUICK・SIMPLE、20,000 反復）</li><li>y/H = 0 断面の逆流域</li><li>風上開口へ向かう流管断面の全圧</li><li>開口ごとの診断（反復 20,000 の瞬時の場</li><li>適用範囲</li><li>計算条件の一覧</li><li>実行環境と所要時間</li><li>改訂履歴</li></ol>
 </section>
-<div class="sig"><div>文書番号 CFD-VENT-001 ／ 版 1.2 ／ 発行 2026-12-06</div><div>OpenFOAM v2606 (ESI) / simpleFoam</div></div>
+<div class="sig"><div>文書番号 CFD-VENT-001 ／ 版 1.4 ／ 発行 2026-12-22</div><div>OpenFOAM v2606 (ESI) / simpleFoam</div></div>
 </div>
 </div>
 </body>
