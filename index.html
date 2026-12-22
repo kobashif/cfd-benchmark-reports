@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFD 検証記録 — OpenFOAM による市街地風環境・室内気流・通風のベンチマーク検証</title>
+<title>風と空気の計算は、どこまで当たるか｜OpenFOAM による CFD ベンチマーク（ビル風・通風・室内気流）</title>
 <!-- seo:start -->
 <link rel="canonical" href="https://kobashif.github.io/cfd-benchmark-reports/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="CFD 検証記録">
+<meta property="og:site_name" content="風と空気の CFD ベンチマーク">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="CFD 検証記録 — OpenFOAM による市街地風環境・室内気流・通風のベンチマーク検証">
-<meta property="og:description" content="OpenFOAM による市街地風環境・室内気流・通風の CFD 検証記録。公表実験値との比較を、格子・乱流モデル・数値設定まで遡って確定させたもの。">
+<meta property="og:title" content="風と空気の計算は、どこまで当たるか｜OpenFOAM による CFD ベンチマーク（ビル風・通風・室内気流）">
+<meta property="og:description" content="ビル風・市街地の風環境、ガスの拡散、通風、置換換気、室内気流を OpenFOAM で解き、風洞実験や実測と照合した CFD 検証（V&amp;V）の記録。AIJ ベンチマーク 11 ケースや ASHRAE RP-1133 を、格子・乱流モデル・数値設定の影響まで図と動画で公開。">
 <meta property="og:url" content="https://kobashif.github.io/cfd-benchmark-reports/">
 <!-- seo:end -->
 
-<meta name="description" content="OpenFOAM による市街地風環境・室内気流・通風の CFD 検証記録。公表実験値との比較を、格子・乱流モデル・数値設定まで遡って確定させたもの。">
+<meta name="description" content="ビル風・市街地の風環境、ガスの拡散、通風、置換換気、室内気流を OpenFOAM で解き、風洞実験や実測と照合した CFD 検証（V&amp;V）の記録。AIJ ベンチマーク 11 ケースや ASHRAE RP-1133 を、格子・乱流モデル・数値設定の影響まで図と動画で公開。">
 <style>
 :root{
   --ground:#fbfbfa;
@@ -170,10 +170,10 @@ footer strong{color:var(--ink);font-weight:600}
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">OpenFOAM &middot; Validation &amp; Verification</p>
-  <h1>CFD 検証記録</h1>
+  <p class="eyebrow">Wind &amp; Air CFD Benchmark &middot; OpenFOAM</p>
+  <h1><span style="display:inline-block">風と空気の計算は、</span><span style="display:inline-block">どこまで当たるか</span></h1>
   <p class="lede">
-    公表されている実験値に対して、計算が再現できることを確認した記録です。
+    ビル風、ガスの広がり、通風、室内の気流。CFD（数値流体解析）の答えを、公表されている風洞実験や実測と突き合わせた検証の記録です。
     <strong>反復収束・格子収束・離散化の影響を順に切り分けてから</strong>実験と比べ、
     残った差がどこに由来するのかまで書いています。
     合わなかった項目も、途中で撤回した結論も、そのまま残してあります。
