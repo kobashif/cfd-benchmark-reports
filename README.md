@@ -38,6 +38,7 @@
 | [RP-1133 置換換気オフィス](rp1133-dx08/) | 置換換気（非等温） | Yuan et al. (1999) 実大試験室の実測、Srebric & Chen (2002) |
 | [RP-1133 置換換気オフィス（続編）：熱の行方](rp1133-rad/) | 置換換気（非等温）・放射・熱の収支 | Yuan et al. (1999) 実大試験室の実測、Srebric & Chen (2002) |
 | [RP-1133 置換換気オフィス（第 3 編）：壁と空気の熱のやりとり](rp1133-wall/) | 置換換気（非等温）・対流熱伝達率・熱の収支 | Yuan et al. (1999) 実大試験室の実測、Srebric & Chen (2002) |
+| [床吹出し空調の試験室](zhang-chen-ufad/) | 床吹出し空調（非等温）、QuickStart（自作のソルバー） | Zhang・Chen (2006) Atmospheric Environment 40、試験室の温度・速さの実測 |
 | [MINIBAT 天井近くの噴流と窓の日射](minibat/) | 天井近くの水平噴流（等温・温風・冷風）、窓の日射と快適性 | Gresse ほか (2020) Data in Brief の実測（CC BY 4.0）、Kuznik (2005) |
 | [自然換気の会議室](galway/) | 窓 2 面の自然換気（非等温）・日射 | Hajdukiewicz ほか (2013) Building and Environment 70、NUI Galway の会議室の実測 |
 | [ダブルスキンの中空層](dsf/) | ダブルスキンの中空層の自然換気（非等温）・日射 | Kalyanova・Heiselberg (2009) DCE Technical Report No. 027 の実大試験の測定、Angeli・Dama (2015)・Dama ほか (2017) |
