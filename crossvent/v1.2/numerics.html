@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数値設定が通風解析に与える影響 — CFD-VENT-002 版 1.2</title>
+<!-- seo:start -->
+<meta name="description" content="通風の CFD で、乱流モデルと対流項の離散化だけを変えた 4 ケースを比べ、数値設定が通風量と流れ場に与える影響を調べた報告書。">
+<link rel="canonical" href="https://kobashif.github.io/cfd-benchmark-reports/crossvent/numerics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="風と空気の CFD ベンチマーク">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数値設定が通風解析に与える影響 — CFD-VENT-002 版 1.2">
+<meta property="og:description" content="通風の CFD で、乱流モデルと対流項の離散化だけを変えた 4 ケースを比べ、数値設定が通風量と流れ場に与える影響を調べた報告書。">
+<meta property="og:url" content="https://kobashif.github.io/cfd-benchmark-reports/crossvent/numerics.html">
+<meta property="og:image" content="https://kobashif.github.io/cfd-benchmark-reports/thumbs/crossvent.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+<style>
+:root{--ground:#EEF1F4;--paper:#FFFFFF;--sunk:#F2F5F7;--ink:#14202B;
+--muted:#55697A;--faint:#8496A3;--rule:#C9D4DC;--rule2:#8FA3B0;
+--accent:#14406B;--good:#0E6B52;--warn:#9A5B06;--bad:#95261C;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-size:15px;
+line-height:1.85;font-family:-apple-system,BlinkMacSystemFont,
+"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+font-feature-settings:"palt"}
+.sheet{max-width:960px;margin:0 auto;background:var(--paper);
+padding:52px 62px 84px;box-shadow:0 1px 3px rgba(20,32,43,.10)}
+.cover{border-bottom:3px double var(--rule2);padding-bottom:30px;margin-bottom:8px}
+.cover .kind{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
+color:var(--accent);margin-bottom:10px}
+.cover .vol{font-size:13px;color:var(--muted);margin-bottom:16px;
+font-weight:600;letter-spacing:.04em}
+.cover h1{font-size:27px;line-height:1.45;margin:0 0 6px;font-weight:700}
+.cover .sub{font-size:16.5px;color:var(--muted);margin:0 0 26px}
+.cover dl{display:grid;grid-template-columns:8.5em 1fr;gap:3px 16px;
+font-size:13.5px;margin:0}
+.cover dt{color:var(--faint)}
+.cover dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.series{font-size:13px;color:var(--muted);border:1px solid var(--rule);
+background:var(--sunk);padding:10px 16px;margin:18px 0 0}
+.series a{color:var(--accent)}
+h2{font-size:19px;margin:44px 0 12px;padding:10px 0 8px;
+border-top:2px solid var(--rule2);border-bottom:1px solid var(--rule)}
+h3{font-size:15.5px;margin:26px 0 8px;color:var(--accent)}
+h4{font-size:14px;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.5em}
+li{margin:0 0 4px}
+nav.toc{background:var(--sunk);border:1px solid var(--rule);padding:18px 26px;
+margin:26px 0 8px;font-size:14px}
+nav.toc h2{border:none;margin:0 0 8px;padding:0;font-size:15px}
+nav.toc ol{list-style:none;padding:0;margin:0;columns:2;column-gap:34px}
+nav.toc li{margin:0 0 3px;break-inside:avoid}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--rule2)}
+nav.toc a:hover{color:var(--accent)}
+.scroller{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--paper)}
+th,td{border:1px solid var(--rule);padding:7px 10px;text-align:left;
+vertical-align:top}
+th{background:var(--sunk);font-weight:600;font-size:12.5px;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+tbody tr:nth-child(even){background:#FAFCFD}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);
+padding:10px 0 5px;font-weight:600}
+.capnote{font-size:12.5px;color:var(--faint);margin:3px 0 20px;line-height:1.7}
+figure{margin:16px 0 22px}
+img,video{max-width:100%;height:auto;border:1px solid var(--rule);
+background:var(--paper)}
+figcaption{font-size:13px;color:var(--muted);font-weight:600;margin-top:8px}
+figcaption .n{color:var(--accent)}
+.note{border:1px solid var(--rule);border-left:4px solid var(--accent);
+background:var(--sunk);padding:13px 17px;margin:16px 0;font-size:14px}
+.note.good{border-left-color:var(--good)}
+.note.warn{border-left-color:var(--warn)}
+.note.bad{border-left-color:var(--bad)}
+.note h4{margin:0 0 6px;font-size:14px}
+.note p:last-child{margin-bottom:0}
+span.good{color:var(--good);font-weight:600}
+span.warn{color:var(--warn);font-weight:600}
+span.bad{color:var(--bad);font-weight:600}
+code{font-family:var(--mono);font-size:.9em;background:var(--sunk);
+padding:1px 4px;border-radius:2px}
+.refs{font-size:13.5px}
+.refs li{margin-bottom:7px}
+.sig{margin-top:44px;border-top:1px solid var(--rule);padding-top:14px;
+font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}
+h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
+@media(max-width:760px){.sheet{padding:30px 20px 60px}nav.toc ol{columns:1}
+.cover h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div style="background:#fff4e5;border:2px solid #d97706;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-size:0.95em;line-height:1.7">
+<b>これは版 1.2 の凍結版です。</b>内容は当時のまま保存しており、更新しません。
+<b>最新版は <a href="../numerics.html">こちら</a>。</b>
+数値が新版と違う場合、<b>新しい版の改訂履歴にその理由が書いてあります</b>。
+</div>
+<div class="sheet">
+<div class="cover">
+<div class="kind">数値流体解析 報告書 / CFD ANALYSIS REPORT</div>
+<div class="vol">第2編</div>
+<h1>数値設定が通風解析に与える影響</h1>
+<p class="sub">乱流モデルと対流項の離散化による差の分離</p>
+<dl><dt>文書番号</dt><dd>CFD-VENT-002</dd><dt>版数</dt><dd>1.2</dd><dt>発行日</dt><dd>2026-12-22</dd><dt>解析コード</dt><dd>OpenFOAM v2606 (ESI) / simpleFoam</dd><dt>照合データ</dt><dd>風洞実験（空気調和・衛生工学会 CFD ガイドブック 4.5 節）</dd><dt>対象</dt><dd>通風（等温）、風向 0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</dd></dl>
+<div class="series"><b>本報告書はシリーズの一編です。</b> <a href="../index.html">第0編 通風ベンチマークの CFD 検証</a> ／ <a href="../grid-convergence.html">第1編 通風ベンチマークの CFD 検証</a> ／ <a href="../videos.html">第3編 流れ場の動画</a> ／ <a href="../ldsm.html">第4編 局所相似モデルとの照合</a></div>
+</div>
+<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">0.9</td><td>&mdash;</td><td>初版。図 4.5.10 からの実験値の読み取りに誤りがあり<b>破棄</b></td></tr><tr><td class="num">1.0</td><td class="num">2026-08-23</td><td>実験値を読み直して全編を訂正。訂正の経緯は本文に残している</td></tr><tr><td class="num">1.1</td><td class="num">2026-08-24</td><td>受託解析報告書の体裁に統一（表紙・改訂履歴・目次・図表一覧・適用範囲・奥付を追加）。<b>数値および本文の記述は変更していない</b></td></tr><tr><td class="num">1.2</td><td class="num">2026-12-22</td><td>動画 1（A と B の比べ）を作り直した。粒をやめて矢印にし、塗りを風圧係数から風速比に替え、平面と室内の拡大を足した。動画 2（流管）と数値は変えていない。4 章に、B の屋根の上の逆流「0」は表の数え方での値で、前縁の直後の 1 格子には薄い逆流が残ることを補足した。版 1.1 は<a href="../v1.1/numerics.html">凍結版</a>に残す</td></tr></tbody></table></div>
+<nav class="toc"><h2>目次</h2><ol><li><a href="#s__0">要旨</a></li><li><a href="#s1">1. 比較の設計</a></li><li><a href="#s2">2. 計算コストと収束</a></li><li><a href="#s3">3. 通風量と開口部</a></li><li><a href="#s4">4. 流れ場の構造 — 決定的な差</a></li><li><a href="#s5">5. 全圧の推移 — 損失がどこで生じるか</a></li><li><a href="#s6">6. 実務への含意</a></li><li><a href="#s7">7. 2 × 2 による分離</a></li><li><a href="#s8">8. 適用範囲および留意事項</a></li><li><a href="#s9">9. 資料の取り扱い</a></li><li><a href="#s__">付録　図表一覧</a></li></ol></nav>
+
+<nav class="sitenav">
+<a href=".././">概要</a>
+<a href="../grid-convergence.html">格子収束検証</a>
+<a href="../numerics.html">数値設定の比較</a>
+<a href="../videos.html">流れ場の動画</a>
+</nav>
+
+
+<div class="wrap">
+
+
+  
+  
+  <p class="sub">同一格子・同一境界条件のもとで、乱流モデルと対流項の離散化だけを
+  変えた 4 ケース（2 × 2）を比較する。通風量の差は 3.7% にとどまったが、
+  流れ場の構造には決定的な違いが生じた。
+  積分量を決めるのは乱流モデルで、離散化スキームの寄与はほぼゼロ。
+  ただし剥離構造は両方が壊す。</p>
+  <div class="meta"><span>OpenFOAM v2606 / simpleFoam</span>
+  <span>560,500 セル</span><span>風向 0°</span>
+  <span>U<sub>H</sub> = 7 m/s, H = 0.15 m</span><span>Re = 70,000</span></div>
+
+
+<section>
+  
+<h2 id="s__0">要旨</h2>
+
+  <div class="alarm">
+    <p>
+      標準 k-ε + 1 次風上に替えると、<strong>屋根面の剥離泡が完全に消滅した</strong>。
+      k-ω SST + QUICK では屋根長の 3/4 を覆い x/H = +0.50 で再付着していた逆流域が、
+      <strong>逆流セル 0 個</strong>になる。建物前面のスタンディング渦も
+      最大逆流速度が 0.437 から 0.129 U<sub>H</sub> へ 70% 減衰し、
+      到達距離が 0.93H から 0.53H へ縮む。
+    </p>
+    <p>
+      通風量の差は −3.7%（0.03665 → 0.03529）にすぎない。
+      <strong>積分量だけを見ていると、この構造の崩壊は見えない。</strong>
+    </p>
+  </div>
+  <div class="caution">
+    <p>
+      一方で計算コストは大きく違う。標準 k-ε + 1 次風上 + SIMPLEC は
+      <strong>2,771 反復・約 1.2 時間で残差 10⁻⁸ まで収束</strong>した。
+      k-ω SST + QUICK + SIMPLE は 20,000 反復・約 9.6 時間かけても
+      <code>residualControl</code> を満たさない。
+      <strong>速く厳しく収束したほうが、実験からも物理からも遠い。</strong>
+    </p>
+  </div>
+</section>
+
+<section>
+  
+<h2 id="s1">1. 比較の設計</h2>
+
+  <p>
+    格子（560,500 セル）、境界条件、流入プロファイル（鉛直 52 点の実測値）、
+    開口の実装（<code>createBaffles</code> による厚さゼロ壁、24 × 12 = 288 面）は
+    完全に同一である。変えたのは次の 3 点のみ。
+  </p>
+  <div class="scroller">
+    <table><caption>表 2　比較の設計。格子・境界条件・開口の実装は同一にし、変えたのは 3 点のみ</caption>
+      <thead><tr><th>項目</th><th>ケース A</th><th>ケース B</th></tr></thead>
+      <tbody>
+        <tr><td>乱流モデル</td><td>k-ω SST</td><td>標準 k-ε（高 Re 型）</td></tr>
+        <tr><td>対流項（運動量）</td><td>bounded Gauss QUICK</td>
+        <td>bounded Gauss upwind（1 次）</td></tr>
+        <tr><td>対流項（乱流量）</td><td>limitedLinear 1</td><td>upwind</td></tr>
+        <tr><td>アルゴリズム</td><td>SIMPLE</td><td>SIMPLEC</td></tr>
+        <tr><td>由来</td><td>書籍 4.5 節の記載に準拠</td>
+        <td>市販ソフト Flow Designer の既定値</td></tr>
+        <tr><td>その既定値の狙い</td><td>&mdash;</td>
+        <td>安定して速く解けること（実務の設計検討向け）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    ε は ε = C<sub>μ</sub>kω（C<sub>μ</sub> = 0.09）で A の流入条件から換算し、
+    壁関数も <code>omegaWallFunction</code> → <code>epsilonWallFunction</code>、
+    <code>atmOmegaWallFunction</code> → <code>atmEpsilonWallFunction</code> と
+    一対一に対応させた。
+  </p>
+  <p class="note">
+    <strong>壁関数の適合も、屋根の剥離が消えたことに関わっている可能性がある。</strong>
+    標準 k-ε は壁近傍を高 Re 型の壁関数に頼る。壁面第 1 セルの中心が
+    対数則の層から外れていると、壁面せん断応力が実際と食い違い、
+    剥離の起点がずれる。本検証は壁面を &delta; = H/60 に細分しており
+    （第 1 セル中心 0.00125 m）、<strong>k-ω SST でも標準 k-ε でも同じ格子を
+    使っている。</strong>したがって両者の差に格子の差は入っていないが、
+    <strong>同じ格子でも、モデルによって適合する y<sup>+</sup> の範囲は違う。</strong>
+    <strong>ただし y<sup>+</sup> を記録していないため、この寄与は切り分けられていない。</strong>
+    本文が分離できたのは「乱流モデル」と「対流項の離散化」の 2 つまでである。
+  </p>
+  <p>
+    A と B は乱流モデルと離散化を同時に変えているため、これだけでは
+    観測された差をどちらに帰属させるか確定できない。
+    そこで残る 2 つの組み合わせも計算し、2 × 2 で分離した（§7）。
+    なお SIMPLE と SIMPLEC は収束解を変えないので、精度の比較では交絡しない。
+  </p>
+  <p class="note">
+    <strong>なぜ A だけ SIMPLE なのか。</strong>A は書籍 4.5 節の記載に、
+    B は市販ソフトの既定値にそれぞれ準拠させたためで、
+    <strong>こちらで選んだ組み合わせではない。</strong>
+    2 &times; 2 の残り 2 ケースを足したのは、この非対称を消すためである。
+    到達状態を見ると、A（SIMPLE）も C（SIMPLEC）も 20,000 反復で
+    <code>residualControl</code> に達していない。
+    <strong>アルゴリズムを替えても未達である。</strong>
+    そのうえで通風量は監視量として落ち着いており（&sect;3）、
+    <strong>アルゴリズムの別は到達状態にも報告値にも効いていない。</strong>
+  </p>
+  <div class="scroller">
+    <table><caption>表 3　2 &times; 2 の 4 ケースと、それぞれの反復数および収束の達成状況</caption>
+      <thead><tr><th>ケース</th><th>乱流モデル</th><th>対流項</th>
+      <th class="num">反復数</th><th class="num">収束</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>k-ω SST</td><td>QUICK</td>
+        <td class="num">20,000</td><td class="num">未達</td></tr>
+        <tr><td>B</td><td>標準 k-ε</td><td>1 次風上</td>
+        <td class="num ok">2,771</td><td class="num ok">達成</td></tr>
+        <tr><td>C</td><td>標準 k-ε</td><td>QUICK</td>
+        <td class="num">20,000</td><td class="num">未達</td></tr>
+        <tr><td>D</td><td>k-ω SST</td><td>1 次風上</td>
+        <td class="num ok">2,833</td><td class="num ok">達成</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    収束が速いのは B と D、すなわち <strong>1 次風上を使った 2 ケース</strong>である。
+    乱流モデルによらない。SIMPLEC も両方に効いているが、
+    C（QUICK + SIMPLEC）が 20,000 反復でも未達であることから、
+    速さの主因は離散化スキームだと分かる。
+  </p>
+</section>
+
+<section>
+  
+<h2 id="s2">2. 計算コストと収束</h2>
+
+  <div class="scroller">
+    <table><caption>表 4　計算コストの比較。反復数・計算時間・1 反復あたりの秒数</caption>
+      <thead><tr><th>量</th><th class="num">A　SST / QUICK / SIMPLE</th>
+      <th class="num">B　k-ε / 1次風上 / SIMPLEC</th><th class="num">比</th></tr></thead>
+      <tbody>
+        <tr><td>反復数</td><td class="num">20,000</td>
+        <td class="num ok">2,771</td><td class="num">1/7.2</td></tr>
+        <tr><td>計算時間（10 MPI ランク）</td><td class="num">約 9.6 時間</td>
+        <td class="num ok">1.17 時間</td><td class="num">1/8.2</td></tr>
+        <tr><td>秒/反復</td><td class="num">1.72</td><td class="num">1.52</td>
+        <td class="num">0.88</td></tr>
+        <tr><td>終了理由</td><td class="num">endTime 到達</td>
+        <td class="num ok">residualControl 達成</td><td class="num">—</td></tr>
+        <tr><td>最終残差 U<sub>x</sub></td><td class="num">2.1 × 10⁻⁶</td>
+        <td class="num">1.8 × 10⁻⁸</td><td class="num">—</td></tr>
+        <tr><td>最終残差 p</td><td class="num hi">5.5 × 10⁻²</td>
+        <td class="num">1.0 × 10⁻⁷</td><td class="num">—</td></tr>
+        <tr><td>最終残差 k</td><td class="num">4.7 × 10⁻⁶</td>
+        <td class="num">1.2 × 10⁻⁶</td><td class="num">—</td></tr>
+        <tr><td>最終残差 ω / ε</td><td class="num">3.3 × 10⁻⁶</td>
+        <td class="num">1.9 × 10⁻⁸</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    残差は最終 100 反復における初期残差の中央値。A は p の初期残差が 10⁻² の水準に
+    張り付いており、<code>residualControl</code> の閾値 10⁻⁵ には 3 桁届いていない。
+    A の通風量は AIJ §7.1 の窓平均処理を経た統計値（変動係数 0.145%）であり、
+    B は文字どおり一意に定まった値である。
+  </p>
+</section>
+
+<section>
+  
+<h2 id="s3">3. 通風量と開口部</h2>
+
+  <div class="scroller">
+    <table>
+      <caption>表 5　C p の基準静圧は各ケースの建物直上・天井の下（z/H = 3.0〜4.5）に取った。ΔC p と α は圧力差なので基準に依存しない。</caption>
+      <thead><tr><th>量</th><th class="num">A</th><th class="num">B</th>
+      <th class="num">変化</th></tr></thead>
+      <tbody>
+        <tr><td>Q/(U<sub>H</sub>H²)</td><td class="num">0.03665</td>
+        <td class="num">0.03529</td><td class="num">−3.7%</td></tr>
+        <tr><td>風洞実験（0.0428）との差</td><td class="num">−14.4%</td>
+        <td class="num hi">−17.5%</td><td class="num">悪化</td></tr>
+        <tr class="sub"><td colspan="4">開口面の風圧係数</td></tr>
+        <tr><td>C<sub>p</sub> 風上開口の外側</td><td class="num">0.6816</td>
+        <td class="num">0.6980</td><td class="num">+0.016</td></tr>
+        <tr><td>C<sub>p</sub> 室内</td><td class="num">0.3740</td>
+        <td class="num">0.2954</td><td class="num">−0.079</td></tr>
+        <tr><td>C<sub>p</sub> 風下開口の外側</td><td class="num">−0.1176</td>
+        <td class="num">−0.1520</td><td class="num">−0.034</td></tr>
+        <tr><td>ΔC<sub>p</sub></td><td class="num">0.7992</td>
+        <td class="num ok">0.8500</td><td class="num">+6.4%</td></tr>
+        <tr class="sub"><td colspan="4">流量係数（室内静圧の実測から分離）</td></tr>
+        <tr><td>α 風上開口</td><td class="num">0.822</td>
+        <td class="num hi">0.695</td><td class="num">−15%</td></tr>
+        <tr><td>α 風下開口</td><td class="num">0.651</td>
+        <td class="num">0.659</td><td class="num">+1%</td></tr>
+        <tr><td>風上開口の損失分担</td><td class="num">38.5%</td>
+        <td class="num">47.4%</td><td class="num">+8.9pt</td></tr>
+        <tr><td>室内 C<sub>p</sub> の標準偏差</td><td class="num">0.0113</td>
+        <td class="num">0.0092</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="finding">
+    <p>
+      <strong>ΔC<sub>p</sub> と α は逆向きに動く。</strong>
+      B は圧力差を 6.4% 増やした。これは実験値の再現に必要な向き
+      （α を実測値に固定すると ΔC<sub>p</sub> = 1.06 が必要）である。
+      にもかかわらず風上開口の α が 15% 落ちたため、正味では通風量が減り
+      実験との差は広がった。
+      <strong>「乱流モデルを替えれば圧力場が改善して精度が上がる」という
+      単純な期待は成立しない。</strong>
+    </p>
+    <p>
+      風下開口の α は 0.651 → 0.659 とほぼ不変である。
+      風下開口は静穏な室内から後流へ吐き出すだけなので、
+      数値設定の影響をほとんど受けない。
+      <strong>誤差は「接近流を持つ風上側」に集中する。</strong>
+    </p>
+  </div>
+</section>
+
+<section>
+  
+<h2 id="s4">4. 流れ場の構造 — 決定的な差</h2>
+
+  <div class="scroller">
+    <table>
+      <caption>表 6　y/H = 0 断面における逆流域（U x &lt; 0）。同一の判定基準・同一の解像度で抽出した。</caption>
+      <thead><tr><th>構造</th><th>ケース</th><th class="num">x/H 範囲</th>
+      <th class="num">高さ z/H</th><th class="num">最大逆流 /U<sub>H</sub></th>
+      <th class="num">逆流セル数</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">建物前面の渦</td><td>A</td>
+        <td class="num">−1.95 〜 −1.02</td><td class="num">0.233</td>
+        <td class="num">0.437</td><td class="num">552</td></tr>
+        <tr><td>B</td><td class="num">−1.55 〜 −1.02</td><td class="num">0.183</td>
+        <td class="num hi">0.129</td><td class="num hi">204</td></tr>
+
+        <tr><td rowspan="2">屋根の剥離泡</td><td>A</td>
+        <td class="num">−0.97 〜 +0.50</td><td class="num">1.133</td>
+        <td class="num">0.467</td><td class="num">497</td></tr>
+        <tr><td>B</td><td class="num hi" colspan="3">逆流なし（剥離泡が消滅）</td>
+        <td class="num hi">0</td></tr>
+
+        <tr><td rowspan="2">後流の再循環</td><td>A</td>
+        <td class="num">+1.02 〜 +3.82</td><td class="num">0.950</td>
+        <td class="num">0.289</td><td class="num">4728</td></tr>
+        <tr><td>B</td><td class="num">+1.02 〜 +3.45</td><td class="num">0.800</td>
+        <td class="num">0.289</td><td class="num">4094</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alarm">
+    <p>
+      <strong>屋根面の剥離泡が完全に消えた。</strong>
+      A では屋根前縁で剥離した流れが屋根長の 3/4 を覆い、x/H = +0.50 で再付着する。
+      これは立方体まわりの実験でよく知られた構造である。
+      B では屋根上に逆流セルが 1 つも存在しない。流れが前縁で剥離せず、
+      屋根面に付着したまま流れている。
+      <strong>この違いは図でも確かめられる</strong>&mdash;
+      <a href="../grid-convergence.html#s8">第 1 編 &sect;8「流れ場の可視化」</a>の
+      y/H = 0 鉛直断面（図 2）に屋根前縁の剥離泡が写っており、
+      このページの動画 1 では、B の流れが屋根面に沿って
+      そのまま流れていく様子を追える。
+      <strong>数（逆流セル 497 対 0）と図は同じことを言っている。</strong>
+    </p>
+    <p>
+      <strong>補足（版 1.2）：B の「0」は、この表の数え方での値である。</strong>
+      表 6 は、断面を 0.0167H おきの点に補間してから逆流を数えている。
+      動画のために解き直した B の場（v1912）を格子の値のまま見ると、屋根のすぐ上の 1 格子だけに、
+      x/H = −0.95 〜 −0.82、最大 0.15U<sub>H</sub> の薄い逆流が 6 格子ある（表と同じ数え方なら 0 で、表の値と一致する）。
+      したがって B でも、前縁の直後にごく薄い剥離は残っている。
+      A の剥離泡（高さ 0.13H、長さ 1.5H）に当たるものが B に無い、という結論は変わらない。
+    </p>
+    <p>
+      建物前面のスタンディング渦も、到達距離が 0.93H → 0.53H、
+      最大逆流速度が 0.437 → 0.129 U<sub>H</sub>（−70%）と大きく弱まる。
+      後流だけは比較的よく保たれ、再付着点が 3.82H → 3.45H と 10% 短くなる程度である。
+    </p>
+  </div>
+  <p>
+    この挙動は既知の欠陥そのものである。標準 k-ε は淀み点で乱流エネルギーの生成を
+    過大評価し、渦粘性を過大にする。過大な渦粘性は剥離を抑え込む。
+    1 次風上差分の数値拡散がこれに上乗せされる。
+    <strong>これは学会のガイドラインが繰り返し指摘している性質である。</strong>
+    日本風工学会『都市の風環境ガイドブック』7.4.2(1)② は、標準 k-ε の問題点として
+    「建物壁面などの剥離や逆流を正しく再現できない」「屋上面ほど顕著に過大生産を
+    生じ、地表面付近の風速分布に影響を及ぼす」と述べ、改良型 k-ε
+    （RNG k-ε、realizable k-ε）でこの問題点が改良されるとしている。
+    本結果はその記述の定量的な裏づけになっている。
+  </p>
+  <figure>
+    <img src="../assets/yaw00_xz.png" alt="A の鉛直断面">
+    <img src="../assets/yaw00_fd_xz.png" alt="B の鉛直断面">
+    <figcaption><span class="n">図 1</span>　y/H = 0 鉛直断面（開口軸）。上が A（k-ω SST / QUICK）、
+    下が B（標準 k-ε / 1 次風上）。塗り分けは風圧係数 C<sub>p</sub>（共通スケール、0 を白）、
+    流線の色は風速 |U|/U<sub>H</sub>。橙の太線が開口部。
+    A では屋根前縁の剥離と建物前面の逆流域が明瞭だが、B では屋根上の流れが
+    付着したままで、前面の逆流も弱い。室内の循環構造も異なる。</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/yaw00_xy.png" alt="A の水平断面">
+    <img src="../assets/yaw00_fd_xy.png" alt="B の水平断面">
+    <figcaption><span class="n">図 2</span>　z/H = 0.5 水平断面（開口中心高さ）。上が A、下が B。
+    後流の一対の渦は両者で保たれるが、B では建物側面のせん断層が厚くなり、
+    後流の幅も広がる。1 次風上差分によるせん断層の数値的な塗りつぶしが見える。</figcaption>
+  </figure>
+
+  <h3>動画で見る</h3>
+  <p>
+    静止図では「屋根上の逆流セルが 497 個から 0 個になった」という数字でしか
+    示せないが、流れに乗る矢印を追うと差が直接見える。
+    2 本を並べて再生すると比較しやすい。色の目盛りは共通。
+  </p>
+  <figure>
+    <video controls loop muted playsinline preload="metadata"
+      style="width:100%;border-radius:3px;display:block;background:#0d1215">
+      <source src="../assets/video/yaw00_flow4.mp4" type="video/mp4">
+      お使いのブラウザは動画の再生に対応していません。</video>
+    <video controls loop muted playsinline preload="metadata"
+      style="width:100%;border-radius:3px;display:block;background:#0d1215;margin-top:10px">
+      <source src="../assets/video/yaw00_fd_flow4.mp4" type="video/mp4">
+      お使いのブラウザは動画の再生に対応していません。</video>
+    <figcaption><strong>動画 1</strong>　平面（z/H = 0.5）と鉛直断面（y/H = 0）、下段は室内の拡大。
+    上が A（k-ω SST / QUICK）、下が B（標準 k-ε / 1 次風上）。塗りは風速比 |U|/U<sub>H</sub>、矢印は面内の風。
+    <strong>A では屋根前縁で剥がれた流れが屋根の上で逆向きに回るが、
+    B では屋根面に沿ってそのまま流れ去る。</strong>
+    建物前面の足元の渦も、B のほうが小さく弱い。室内では、B の噴流のほうが奥まで届く。</figcaption>
+  </figure>
+  <figure>
+    <video controls loop muted playsinline preload="metadata"
+      style="width:100%;border-radius:3px;display:block;background:#0d1215">
+      <source src="../assets/video/yaw00_tube.mp4" type="video/mp4">
+      お使いのブラウザは動画の再生に対応していません。</video>
+    <video controls loop muted playsinline preload="metadata"
+      style="width:100%;border-radius:3px;display:block;background:#0d1215;margin-top:10px">
+      <source src="../assets/video/yaw00_fd_tube.mp4" type="video/mp4">
+      お使いのブラウザは動画の再生に対応していません。</video>
+    <figcaption><strong>動画 2</strong>　3D 流管。上が A、下が B。
+    橙が風上開口へ流入する空気の起源、水色が流出先。
+    B では流入噴流が室内でより遠くまで届き、散逸が室の後半まで続く
+    （中心線の |U|/U<sub>H</sub> が x/H = −0.5 で A の 0.06 に対し B は 0.33）。</figcaption>
+  </figure>
+  <p>矢印は、計算した定常の速度の場の面内の成分に乗せて動かしたもので、時間の変化を解いたものではない。向きは流れ、長さは速さ（弱い風は最大 2 倍に伸ばした）。黒は前面で分かれる風・剥離と逆流の渦・開口と室内を通る風、灰色は通り抜ける風。室内の拡大は色の目盛りを 0〜0.6 に変え、外より遅く再生している。動画 1 は OpenFOAM v1912 で解き直した場から作った。A は 3,000 反復で、通風量 Q/(U<sub>H</sub>H²) は 0.03672（本報告の値 0.03665 との差 +0.2 %）。B は同じ格子・同じ条件を v1912 で解き直し、2,768 反復で収束した。通風量は 0.03529 で、本報告の値と同じ。<b>本報告の数値は v2606 の計算のままで、変えていない</b>。動画 2 は版 1.1 と同じ（v2606 の場）。</p>
+  <p>A 設定の 4 風向ぶんの動画は <a href="../videos.html">流れ場の動画</a> のページにある。</p>
+</section>
+
+<section>
+  
+<h2 id="s5">5. 全圧の推移 — 損失がどこで生じるか</h2>
+
+  <div class="scroller">
+    <table>
+      <caption>表 7　中心線 (y = 0, z/H = 0.5) に沿った全圧 C pt = (p − p ref + |U|²/2)/(U H ²/2)。</caption>
+      <thead><tr><th class="num">x/H</th><th class="num">A: C<sub>pt</sub></th>
+      <th class="num">B: C<sub>pt</sub></th><th class="num">差</th>
+      <th>位置</th></tr></thead>
+      <tbody>
+        <tr><td class="num">−2.00</td><td class="num">0.9052</td>
+        <td class="num">0.8556</td><td class="num">−0.050</td><td>上流</td></tr>
+        <tr><td class="num">−1.02</td><td class="num">0.8403</td>
+        <td class="num hi">0.7427</td><td class="num hi">−0.098</td>
+        <td>風上開口の直前</td></tr>
+        <tr><td class="num">−0.95</td><td class="num">0.8168</td>
+        <td class="num">0.6698</td><td class="num">−0.147</td><td>室内 流入直後</td></tr>
+        <tr><td class="num">−0.50</td><td class="num">0.3770</td>
+        <td class="num">0.4064</td><td class="num">+0.029</td><td>室内 前半</td></tr>
+        <tr><td class="num">0.00</td><td class="num">0.3771</td>
+        <td class="num">0.3078</td><td class="num">−0.069</td><td>室中央</td></tr>
+        <tr><td class="num">0.95</td><td class="num">0.3787</td>
+        <td class="num">0.3060</td><td class="num">−0.073</td><td>風下開口の直前</td></tr>
+        <tr><td class="num">1.02</td><td class="num">0.3669</td>
+        <td class="num">0.2648</td><td class="num">−0.102</td><td>室外 流出直後</td></tr>
+        <tr><td class="num">1.50</td><td class="num">−0.0286</td>
+        <td class="num">−0.1507</td><td class="num">−0.122</td><td>後流</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="finding">
+    <p>
+      <strong>損失は開口部ではなく、開口に到達する前の接近流で生じている。</strong>
+      x/H = −2.00 の時点で差は −0.050 にすぎないが、
+      風上開口の直前（x/H = −1.02）では −0.098 に広がる。
+      開口に入る前に全圧の 12% を余分に失っている。
+      これが風上開口の α が 0.822 から 0.695 へ落ちた実体である。
+    </p>
+    <p>
+      室内に入ってからの挙動も異なる。A では x/H = −0.95 から −0.50 の間で
+      噴流が完全に散逸し（|U|/U<sub>H</sub> が 0.60 → 0.06）、
+      以後 x/H = +0.95 まで全圧がほぼ一定に保たれる。
+      B では x/H = −0.50 でまだ |U|/U<sub>H</sub> = 0.33 あり、
+      散逸が室の後半まで続く。噴流の到達距離が伸びている。
+    </p>
+  </div>
+</section>
+
+<section>
+  
+<h2 id="s6">6. 実務への含意</h2>
+
+  <ol>
+    <li>
+      <strong>収束の速さと精度は別物である。</strong>
+      B は 8.2 倍速く、残差は 3 〜 5 桁厳しい水準まで落ちた。
+      それでいて実験からも物理からも遠い。
+      「収束したから信頼できる」という判断は、ここで確実に誤る。
+    </li>
+    <li>
+      <strong>積分量だけの検証では不十分である。</strong>
+      通風量の差は 3.7% しかない。この数字だけを見ていると、
+      屋根の剥離泡が丸ごと消えていることに気づけない。
+      風環境評価・汚染質拡散・日射と対流の連成では、
+      この構造の有無が結果を支配する。
+    </li>
+    <li>
+      <strong>誤差は「接近流を持つ側」に集中する。</strong>
+      風下開口の α は数値設定にほとんど影響されない（0.651 → 0.659）。
+      検証の労力は流入側・上流側に配分すべきである。
+    </li>
+    <li>
+      <strong>1 次風上差分の代償は、積分量ではなく構造に現れる。</strong>
+      次節の 2 × 2 分離が示すとおり、通風量への影響は 0.1 〜 0.4% にすぎないが、
+      屋根の剥離泡は 4 分の 3 が消える。
+      温熱環境では吹出口ジェットの到達距離、上昇プルームの立ち上がり、
+      コールドドラフトの落下として現れる量である。
+      堅牢性のために 1 次風上を選ぶなら、何を評価したいのかと突き合わせて判断する。
+    </li>
+  </ol>
+  <div class="caution">
+    <p>
+      <strong>ここまでは A と B の 2 ケース比較であり、
+      乱流モデルと離散化を同時に変えている。</strong>
+      どちらに帰属するかは次節で分離する。
+    </p>
+  </div>
+</section>
+
+<section>
+  
+<h2 id="s7">7. 2 × 2 による分離</h2>
+
+  <p>
+    残る 2 つの組み合わせ、C（標準 k-ε + QUICK）と D（k-ω SST + 1 次風上）を
+    同一格子・同一境界条件で計算し、乱流モデルと離散化の寄与を分離した。
+  </p>
+
+  <h3>通風量は乱流モデルがほぼ単独で決めている</h3>
+  <div class="scroller">
+    <table>
+      <caption>表 8　Q/(U H H²)。風向 0°。風洞実験は 0.0428。</caption>
+      <thead><tr><th></th><th class="num">QUICK</th><th class="num">1 次風上</th>
+      <th class="num">スキームの効果</th></tr></thead>
+      <tbody>
+        <tr><td>k-ω SST</td><td class="num">A 0.03650</td><td class="num">D 0.03665</td>
+        <td class="num">+0.4%</td></tr>
+        <tr><td>標準 k-ε</td><td class="num">C 0.03525</td><td class="num">B 0.03529</td>
+        <td class="num">+0.1%</td></tr>
+        <tr class="sub"><td>モデルの効果</td><td class="num hi">−3.4%</td>
+        <td class="num hi">−3.7%</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="scroller">
+    <table>
+      <caption>表 9　風上開口の流量係数 α と開口面の風圧係数差 ΔC p 。</caption>
+      <thead><tr><th>量</th><th class="num">A<br>SST/QUICK</th><th class="num">D<br>SST/風上</th>
+      <th class="num">C<br>k-ε/QUICK</th><th class="num">B<br>k-ε/風上</th></tr></thead>
+      <tbody>
+        <tr><td>α 風上</td><td class="num">0.822</td><td class="num">0.794</td>
+        <td class="num">0.702</td><td class="num">0.695</td></tr>
+        <tr><td>α 風下</td><td class="num">0.651</td><td class="num">0.657</td>
+        <td class="num">0.662</td><td class="num">0.659</td></tr>
+        <tr><td>ΔC<sub>p</sub></td><td class="num">0.7992</td><td class="num">0.8181</td>
+        <td class="num">0.8377</td><td class="num">0.8500</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="finding">
+    <p>
+      <strong>積分量は乱流モデルで決まる。</strong>離散化スキームを QUICK から
+      1 次風上へ落としても通風量は 0.1 〜 0.4% しか動かない。
+      一方モデルを k-ω SST から標準 k-ε へ替えると 3.4 〜 3.7% 落ちる。
+      風上開口の α（0.82 → 0.70）も ΔC<sub>p</sub>（0.80 → 0.84）も同じ構造である。
+      風下開口の α は 4 ケースとも 0.65 〜 0.66 で、どちらにも影響されない。
+    </p>
+  </div>
+
+  <h3>しかし剥離構造は両方が壊す</h3>
+  <div class="scroller">
+    <table>
+      <caption>表 10　y/H = 0 断面の逆流域（U x &lt; 0）のセル数。括弧内は再付着位置 x/H。</caption>
+      <thead><tr><th>構造</th><th class="num">QUICK</th><th class="num">1 次風上</th>
+      <th class="num">スキームの効果</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td colspan="4">屋根の剥離泡</td></tr>
+        <tr><td>　k-ω SST</td><td class="num">A 497（+0.50）</td>
+        <td class="num">D 124（−0.07）</td><td class="num hi">−75%</td></tr>
+        <tr><td>　標準 k-ε</td><td class="num">C 3（−0.87）</td>
+        <td class="num hi">B 0（消滅）</td><td class="num">−3</td></tr>
+        <tr><td>　モデルの効果</td><td class="num hi">−99.4%</td>
+        <td class="num hi">−100%</td><td class="num">—</td></tr>
+        <tr class="sub"><td colspan="4">建物前面の渦</td></tr>
+        <tr><td>　k-ω SST</td><td class="num">A 552</td><td class="num">D 357</td>
+        <td class="num">−35%</td></tr>
+        <tr><td>　標準 k-ε</td><td class="num">C 195</td><td class="num">B 204</td>
+        <td class="num">+5%</td></tr>
+        <tr><td>　モデルの効果</td><td class="num">−65%</td><td class="num">−43%</td>
+        <td class="num">—</td></tr>
+        <tr class="sub"><td colspan="4">後流の再循環</td></tr>
+        <tr><td>　k-ω SST</td><td class="num">A 4728</td><td class="num">D 4997</td>
+        <td class="num">+6%</td></tr>
+        <tr><td>　標準 k-ε</td><td class="num">C 4243</td><td class="num">B 4094</td>
+        <td class="num">−4%</td></tr>
+        <tr><td>　モデルの効果</td><td class="num">−10%</td><td class="num">−18%</td>
+        <td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alarm">
+    <p>
+      <strong>屋根の剥離泡を消す主犯は乱流モデルだが、
+      1 次風上差分だけでも 75% を消す。</strong>
+      標準 k-ε は QUICK のままでも剥離泡を 497 セルから 3 セルへ壊滅させる。
+      一方 k-ω SST を保ったまま 1 次風上にするだけでも 497 → 124 セルへ減り、
+      再付着点は屋根の中央（x/H = +0.50）から前縁近傍（−0.07）へ後退する。
+      <strong>両者は独立に、同じ向きに作用して重畳する。</strong>
+    </p>
+    <p>
+      建物前面の渦も同様で、モデルの寄与（−65%）がスキーム（−35%）より大きい。
+      後流だけはどちらにも比較的鈍感である（±20% 以内）。
+    </p>
+  </div>
+  <div class="caution">
+    <p>
+      <strong>本ページ初版の帰属を訂正する。</strong>
+      初版は「1 次風上差分の数値拡散と標準 k-ε の高い渦粘性が、
+      開口へ向かう流れの運動量を接近段階で削いでいる」と両者を並記したが、
+      2 × 2 で分離すると<strong>接近流の全圧低下も乱流モデルが主</strong>である。
+      風上開口直前（x/H = −1.02）の C<sub>pt</sub> はモデルの効果が −0.118、
+      スキームの効果が −0.044 で、モデルが 3 倍近い。
+      スキームの寄与はゼロではないが、主因ではない。
+    </p>
+  </div>
+  <div class="finding">
+    <p>
+      <strong>設計者への含意。</strong>
+      換気量や熱負荷といった<strong>積分量だけを見るなら</strong>、
+      1 次風上でも答えはほとんど変わらない。計算は 7 倍速くなる。
+      しかし<strong>剥離・再付着・ジェットの到達距離といった構造を見るなら</strong>、
+      1 次風上は剥離の 4 分の 3 を消してしまう。
+      <strong>何を評価したいかによって、許される手抜きが違う。</strong>
+      そして乱流モデルの選択は、どちらの目的にも効く。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div>格子 560,500 セル（壁面 δ = H/60）。OpenFOAM v2606 / simpleFoam / 10 MPI ランク。
+  Intel Core i7-1255U。</div>
+  <div>出典: 空気調和・衛生工学会 編『はじめての環境・設備設計シミュレーション
+  CFDガイドブック』オーム社、第4章 4.5節。風洞実験値は印刷図からの目視読み取りで
+  ±0.0015 の誤差を含む。</div>
+  <div>Flow Designer の既定値は同ソフト 2024 版リファレンスガイドの記載による。
+  本比較は OpenFOAM 上で同等の設定を再現したものであり、
+  Flow Designer 本体で計算した結果ではない。</div>
+</footer>
+
+</div>
+
+
+<h2 id="s8">8. 適用範囲および留意事項</h2>
+<div class="scroller"><table><caption>表 11　適用範囲</caption><thead><tr><th>項目</th><th>本報告の範囲</th><th>範囲外</th></tr></thead><tbody><tr><td>形状</td><td>立方体状の単室、開口 2 面（風上・風下）</td><td>複数室・複雑形状・隣棟の影響は範囲外</td></tr><tr><td>流れ</td><td>等温</td><td>温度差による浮力を伴う通風は範囲外</td></tr><tr><td>風向</td><td>0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</td><td>他の風向は内挿していない</td></tr><tr><td>乱流モデル</td><td>k-&omega; SST および標準 k-&epsilon;</td><td>LES / DES は実施していない</td></tr><tr><td>照合量</td><td>通風量および開口の流量係数</td><td>室内の空気齢・汚染質濃度は範囲外</td></tr></tbody></table></div>
+<div class="note warn"><h4>本報告が保証しないこと</h4><p>上表の範囲外について、本報告の誤差の大きさをそのまま当てはめることはできない。本報告は<b>解析手法の妥当性</b>を示すもので、特定の建物の通風性能が要求を満たすか否かを判定するものではない。</p></div>
+<h2 id="s9">9. 資料の取り扱い</h2>
+<p><b>第三者資料は再配布しない。出典は必ず記載する。</b></p><ul><li>空気調和・衛生工学会『はじめての環境・設備設計シミュレーション CFD ガイドブック』4.5 節の図表そのものは<b>転載しない</b>。節・図番号を明示して引用し、本報告に載せるのは図から読み取った数値のみ。</li><li>読み取った実験値は <code>data/fig4_5_10_experiment.csv</code> に根拠つきで残している。読み取り誤差は &plusmn;0.002 と申告している。</li><li>計算に用いた設定・格子・後処理はすべて本報告に記載しており、第三者が再現できる形にしてある。</li></ul>
+<h2 id="s__">付録　図表一覧</h2>
+<p><b>図</b></p><ol><li>y/H = 0 鉛直断面（開口軸）。上が A（k-ω SST / QUICK）、 下が B（標準 k-ε / 1 次風上）。塗り分けは風圧係数 C p （共通スケール、0 を白）、 流線の色は風速 |U|/U H 。橙の太線が開口部。 A では屋根前縁の剥離と建物前面の逆流域が明瞭だが、B では屋根上の流れが 付着したままで、前面の逆流も弱い。室内の循環構造も異なる。</li><li>z/H = 0.5 水平断面（開口中心高さ）。上が A、下が B。 後流の一対の渦は両者で保たれるが、B では建物側面のせん断層が厚くなり、 後流の幅も広がる。1 次風上差分によるせん断層の数値的な塗りつぶしが見える。</li><li>動画 1 平面（z/H = 0.5）と鉛直断面（y/H = 0）、下段は室内の拡大。 上が A（k-ω SST / QUICK）、下が B（標準 k-ε / 1 次風上）。塗りは風速比 |U|/UH、矢印は面内の風。 A では屋根前縁で剥がれた流れが屋根の上で逆向きに回るが、 B では屋根面に沿ってそのまま流れ去る。 建物前面の足元の渦も、B のほうが小さく弱い。室内では、B の噴流のほうが奥まで届く。</li><li>動画 2 3D 流管。上が A、下が B。 橙が風上開口へ流入する空気の起源、水色が流出先。 B では流入噴流が室内でより遠くまで届き、散逸が室の後半まで続く （中心線の |U|/U H が x/H = −0.5 で A の 0.06 に対し B は 0.33）。</li></ol>
+<p><b>表</b></p><ol><li>改訂履歴</li><li>比較の設計。格子・境界条件・開口の実装は同一にし、変えたのは 3 点のみ</li><li>2 &times; 2 の 4 ケースと、それぞれの反復数および収束の達成状況</li><li>計算コストの比較。反復数・計算時間・1 反復あたりの秒数</li><li>C p の基準静圧は各ケースの建物直上・天井の下（z/H = 3.0〜4.5）に取った。ΔC p と α は圧力差なので基準に依存しない。</li><li>y/H = 0 断面における逆流域（U x &lt; 0）。同一の判定基準・同一の解像度で抽出した。</li><li>中心線 (y = 0, z/H = 0.5) に沿った全圧 C pt = (p − p ref + |U|²/2)/(U H ²/2)。</li><li>Q/(U H H²)。風向 0°。風洞実験は 0.0428。</li><li>風上開口の流量係数 α と開口面の風圧係数差 ΔC p 。</li><li>y/H = 0 断面の逆流域（U x &lt; 0）のセル数。括弧内は再付着位置 x/H。</li><li>適用範囲</li></ol>
+<div class="sig"><div>文書番号 CFD-VENT-002 ／ 版 1.2 ／ 発行 2026-12-22</div><div>OpenFOAM v2606 (ESI) / simpleFoam</div><div>数値は版 1.0 から変更していない</div></div>
+</div>
+</body>
+</html>

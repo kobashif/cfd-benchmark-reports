@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>通風ベンチマークの CFD 検証 — CFD-VENT-000 版 1.3</title>
+<title>通風ベンチマークの CFD 検証 — CFD-VENT-000 版 1.4</title>
 <!-- seo:start -->
 <meta name="description" content="通風ベンチマーク（空気調和・衛生工学会 CFD ガイドブック）を OpenFOAM で解き、通風量と開口の流量係数を風洞実験と照合したシリーズの要旨と読み方。">
 <link rel="canonical" href="https://kobashif.github.io/cfd-benchmark-reports/crossvent/">
@@ -100,11 +100,11 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 <div class="vol">第0編</div>
 <h1>通風ベンチマークの CFD 検証</h1>
 <p class="sub">本シリーズの要旨と読み方</p>
-<dl><dt>文書番号</dt><dd>CFD-VENT-000</dd><dt>版数</dt><dd>1.3</dd><dt>発行日</dt><dd>2026-12-22</dd><dt>解析コード</dt><dd>OpenFOAM v2606 (ESI) / simpleFoam</dd><dt>照合データ</dt><dd>風洞実験（空気調和・衛生工学会 CFD ガイドブック 4.5 節）</dd><dt>対象</dt><dd>通風（等温）、風向 0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</dd></dl>
-<div class="series"><b>本報告書はシリーズの一編です。</b> <a href="grid-convergence.html">第1編 通風ベンチマークの CFD 検証</a> ／ <a href="numerics.html">第2編 数値設定が通風解析に与える影響</a> ／ <a href="videos.html">第3編 流れ場の動画</a> ／ <a href="ldsm.html">第4編 局所相似モデルとの照合</a></div>
+<dl><dt>文書番号</dt><dd>CFD-VENT-000</dd><dt>版数</dt><dd>1.4</dd><dt>発行日</dt><dd>2026-12-25</dd><dt>解析コード</dt><dd>OpenFOAM v2606 (ESI) / simpleFoam</dd><dt>照合データ</dt><dd>風洞実験（空気調和・衛生工学会 CFD ガイドブック 4.5 節）</dd><dt>対象</dt><dd>通風（等温）、風向 0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</dd></dl>
+<div class="series"><b>本報告書はシリーズの一編です。</b> <a href="grid-convergence.html">第1編 通風ベンチマークの CFD 検証</a> ／ <a href="numerics.html">第2編 数値設定が通風解析に与える影響</a> ／ <a href="videos.html">第3編 流れ場の動画</a> ／ <a href="ldsm.html">第4編 局所相似モデルとの照合</a> ／ <a href="les-rans.html">第6編 LES と定常計算の比較検証</a></div>
 </div>
-<div class="note good"><h4>第4編を公開しました（2026-11-30）</h4><p><a href="ldsm.html">第4編　局所相似モデルとの照合</a>：本シリーズの計算が、風洞実験で確かめられた局所相似モデルの関係（開口の流量係数・流入角）をどこまで再現できるかを確かめました。</p></div>
-<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">0.9</td><td>&mdash;</td><td>初版。図 4.5.10 からの実験値の読み取りに誤りがあり<b>破棄</b></td></tr><tr><td class="num">1.0</td><td class="num">2026-08-23</td><td>実験値を読み直して全編を訂正。訂正の経緯は本文に残している</td></tr><tr><td class="num">1.1</td><td class="num">2026-08-24</td><td>受託解析報告書の体裁に統一（表紙・改訂履歴・目次・図表一覧・適用範囲・奥付を追加）。<b>数値および本文の記述は変更していない</b></td></tr><tr><td class="num">1.2</td><td class="num">2026-12-06</td><td>「解いた場は残っていない」の記述を訂正した（誤りだった。場は残っており、第1編 版 1.2 で開口の診断に使った）。表 2 の実験比を同じ値から計算し直した値にそろえた（22.5° −13.3% → −13.4%、67.5° −26.2% → −26.1%）。<b>ほかの数値は変えていない</b>。版 1.1 の全文は<a href="v1.1/">凍結版</a>に残す</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-22</td><td>第3編の動画の作り直しに合わせて、動画の本数の記述を 12 本から 8 本に直した。数値は変えていない。版 1.2 は<a href="v1.2/">凍結版</a>に残す</td></tr></tbody></table></div>
+<div class="note good"><h4>第6編を公開しました（2026-12-25）</h4><p><a href="les-rans.html">第6編 LES と定常計算の比較検証</a>：同じ建物を LES と定常の計算で解き、通風量を比べました。</p></div><div class="note good"><h4>第4編を公開しました（2026-11-30）</h4><p><a href="ldsm.html">第4編　局所相似モデルとの照合</a>：本シリーズの計算が、風洞実験で確かめられた局所相似モデルの関係（開口の流量係数・流入角）をどこまで再現できるかを確かめました。</p></div>
+<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">0.9</td><td>&mdash;</td><td>初版。図 4.5.10 からの実験値の読み取りに誤りがあり<b>破棄</b></td></tr><tr><td class="num">1.0</td><td class="num">2026-08-23</td><td>実験値を読み直して全編を訂正。訂正の経緯は本文に残している</td></tr><tr><td class="num">1.1</td><td class="num">2026-08-24</td><td>受託解析報告書の体裁に統一（表紙・改訂履歴・目次・図表一覧・適用範囲・奥付を追加）。<b>数値および本文の記述は変更していない</b></td></tr><tr><td class="num">1.2</td><td class="num">2026-12-06</td><td>「解いた場は残っていない」の記述を訂正した（誤りだった。場は残っており、第1編 版 1.2 で開口の診断に使った）。表 2 の実験比を同じ値から計算し直した値にそろえた（22.5° −13.3% → −13.4%、67.5° −26.2% → −26.1%）。<b>ほかの数値は変えていない</b>。版 1.1 の全文は<a href="v1.1/">凍結版</a>に残す</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-22</td><td>第3編の動画の作り直しに合わせて、動画の本数の記述を 12 本から 8 本に直した。数値は変えていない。版 1.2 は<a href="v1.2/">凍結版</a>に残す</td></tr><tr><td class="num">1.4</td><td class="num">2026-12-25</td><td>「LES / DES は実施していない」の記述を、第6編で LES を行ったことに合わせて直した。原因の候補についての注記を足した。数値は変えていない。版 1.3 は<a href="v1.3/">凍結版</a>に残す</td></tr></tbody></table></div>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#s____0">レポート</a></li><li><a href="#s___2026_08_23_1">訂正（2026-08-23）</a></li><li><a href="#s____2">主な結果</a></li><li><a href="#s______3">流れ場の動画</a></li><li><a href="#s_________4">この検証の位置づけ</a></li><li><a href="#s___________5">適用範囲および留意事項</a></li><li><a href="#s_______6">資料の取り扱い</a></li><li><a href="#s__">付録　図表一覧</a></li></ol></nav>
 
 
@@ -269,6 +269,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
       <strong>消去法により、残る候補は「定常 RANS が後流の非定常性を扱えないこと」
       のみとなりました。</strong>検証には非定常計算（URANS または DES）を要します。
     </p>
+    <p><b>版 1.4 の注記：</b>この推論の後、同じ建物を LES で解いた（<a href="les-rans.html">第6編 LES と定常計算の比較検証</a>）。流入に乱れを与えた LES では、斜めの風（45°・67.5°）の外れは定常の計算より小さくなったが、4 風向とも実験より 12〜15 % 少ないままだった。<b>0° の外れは LES でも小さくなっていない。この LES の範囲では、実験との差を後流の非定常性だけでは説明できていない。</b>ソルバーと格子が本編と違うので、そのまま差し引きはできない。</p>
     <p class="note">
       <strong>ただし「定常であること」と「乱流モデル」は、まだ切り分けていません。</strong>
       本検証は k-ω SST の 1 モデルだけで、
@@ -301,7 +302,7 @@ h2{break-after:avoid}figure,table{break-inside:avoid}nav.toc{break-after:page}}
 </div>
 
 <h2 id="s___________5">適用範囲および留意事項</h2>
-<div class="scroller"><table><caption>表 3　適用範囲</caption><thead><tr><th>項目</th><th>本報告の範囲</th><th>範囲外</th></tr></thead><tbody><tr><td>形状</td><td>立方体状の単室、開口 2 面（風上・風下）</td><td>複数室・複雑形状・隣棟の影響は範囲外</td></tr><tr><td>流れ</td><td>等温</td><td>温度差による浮力を伴う通風は範囲外</td></tr><tr><td>風向</td><td>0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</td><td>他の風向は内挿していない</td></tr><tr><td>乱流モデル</td><td>k-&omega; SST および標準 k-&epsilon;</td><td>LES / DES は実施していない</td></tr><tr><td>照合量</td><td>通風量および開口の流量係数</td><td>室内の空気齢・汚染質濃度は範囲外</td></tr></tbody></table></div>
+<div class="scroller"><table><caption>表 3　適用範囲</caption><thead><tr><th>項目</th><th>本報告の範囲</th><th>範囲外</th></tr></thead><tbody><tr><td>形状</td><td>立方体状の単室、開口 2 面（風上・風下）</td><td>複数室・複雑形状・隣棟の影響は範囲外</td></tr><tr><td>流れ</td><td>等温</td><td>温度差による浮力を伴う通風は範囲外</td></tr><tr><td>風向</td><td>0&deg; / 22.5&deg; / 45&deg; / 67.5&deg;</td><td>他の風向は内挿していない</td></tr><tr><td>乱流モデル</td><td>k-&omega; SST および標準 k-&epsilon;</td><td>本編では LES / DES は扱っていない。同じ建物の LES は <a href="les-rans.html">第6編 LES と定常計算の比較検証</a>（別のソルバーと格子）</td></tr><tr><td>照合量</td><td>通風量および開口の流量係数</td><td>室内の空気齢・汚染質濃度は範囲外</td></tr></tbody></table></div>
 <div class="note warn"><h4>本報告が保証しないこと</h4><p>上表の範囲外について、本報告の誤差の大きさをそのまま当てはめることはできない。本報告は<b>解析手法の妥当性</b>を示すもので、特定の建物の通風性能が要求を満たすか否かを判定するものではない。</p></div>
 <div class="note warn"><h4>本報告の数値の出どころ</h4>
 <p><b>本報告の数値は生成器を介さず、この HTML に直接記入している。</b>
@@ -330,7 +331,7 @@ AIJ の各報告（数値をすべて JSON から機械生成している）と�
 <h2 id="s__">付録　図表一覧</h2>
 <p><b>図</b></p><ol><li>風向 0° の 3D 流管。橙が風上開口へ流入する空気の起源、 水色が風下開口から流出する空気の行き先。</li></ol>
 <p><b>表</b></p><ol><li>改訂履歴</li><li>4 風向の通風量。本解析・風洞実験・その差と、AIJ &sect;7.1 の反復収束の達成状況</li><li>適用範囲</li></ol>
-<div class="sig"><div>文書番号 CFD-VENT-000 ／ 版 1.3 ／ 発行 2026-12-22</div><div>OpenFOAM v2606 (ESI) / simpleFoam</div></div>
+<div class="sig"><div>文書番号 CFD-VENT-000 ／ 版 1.4 ／ 発行 2026-12-25</div><div>OpenFOAM v2606 (ESI) / simpleFoam</div></div>
 </div>
 </body>
 </html>

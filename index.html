@@ -491,7 +491,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">室内気流・通風</p>
-  <p class="count">14 件</p>
+  <p class="count">15 件</p>
 
   <ol class="list">
     <li><a class="item" href="annex20-2d/">
@@ -685,7 +685,7 @@ footer strong{color:var(--ink);font-weight:600}
           外部風と開口流れ。風下開口の流量係数は 0.65 ± 0.015。
           通風量は実験比 −13.4 %、数値設定による差は 3.7 %。
           第1編 版 1.2 で、定常の乱流モデルを 4 つ比べました（どれも実験より 14〜18 % 少ない）。
-          第4編で局所相似モデルとの照合を加えました（下の札）。
+          第4編で局所相似モデルとの照合、第6編で LES との比べを加えました（下の札）。
         </p>
         <p class="src">風洞実験 &middot; 空気調和・衛生工学会『CFD ガイドブック』4.5 節　｜　560,500 セル・風向 4 種</p>
       </span>
@@ -703,6 +703,20 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 1.0：本計算は、斜めの風の流入角（差 2.5° 以内）と、α が P<sub>R</sub>* とともに下がる傾向を再現しました。局所相似の手順で予測した通風量は、計算の通風量と −7〜+4 % で合いました。前提の式 (2) は本計算では再現できませんでした（計算の側の扱いによると考えられます）。</strong>
         </p>
         <p class="src">倉渕ほか (2006)・遠藤ほか (2009)・後藤ほか (2012)・塚本ほか (2013)、日本建築学会環境系論文集　｜　560,500 セル・風向 4 種</p>
+      </span>
+    </a></li>
+    <li><a class="item" href="crossvent/les-rans.html">
+      <img class="thumb" src="thumbs/crossvent-les.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">通風ベンチマーク 第6編：LES と定常計算の比較検証</span>
+          <span class="key">67.5° で &minus;13 % と &minus;31 %</span>
+        </span>
+        <p class="desc">
+          同じ建物・同じ格子で、時間とともに変わる流れを解く LES と、平均の流れだけを解く定常の計算を並べ、風洞実験の通風量と比べました。
+          <strong>版 1.0：風が開口に斜めに当たる 45°・67.5° では、流入に乱れを与えた LES の方が定常の計算より実験に近くなりました。正面に近い 0°・22.5° では差があるとは言えません。LES でも通風量は 4 風向とも 12〜15 % 少ないままです。</strong>
+        </p>
+        <p class="src">風洞実験 &middot; 空気調和・衛生工学会『CFD ガイドブック』4.5 節　｜　QuickStart・1,115,871 セル・LES と定常 RANS・風向 4 種</p>
       </span>
     </a></li>
   </ol>
