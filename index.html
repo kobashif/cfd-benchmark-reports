@@ -491,7 +491,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">室内気流・通風</p>
-  <p class="count">16 件</p>
+  <p class="count">17 件</p>
 
   <ol class="list">
     <li><a class="item" href="annex20-2d/">
@@ -596,6 +596,21 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 1.1：上下の温度分布の形は合いますが、温度は居住域で約 1.4 ℃ 低く出ます。模擬体の熱の与え方などを変えて試しましたが、原因は特定できていません。速さは平均が合い、室の中ほどの 1 点ごとの分布は合いません。公開されている他のソルバーの計算との比べも載せました。</strong>
         </p>
         <p class="src">Zhang &amp; Chen (2006) Atmospheric Environment 40　｜　398,560 セル</p>
+      </span>
+    </a></li>
+
+    <li><a class="item" href="liu-condensation/">
+      <img class="thumb" src="thumbs/liu-condensation.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">壁に結露する試験室（Liu ほか 2003）</span>
+          <span class="key">湿度・結露、実測 6 点</span>
+        </span>
+        <p class="desc">
+          暖気を送りながら床の水槽から水蒸気を出し、冷たい壁に結露させる小さな試験室。自作のソルバー QuickStart の標準 k-ε で 60 分を非定常に解き、温度と湿度を照合しました。給気と水蒸気の流れの動画つきです。
+          <strong>版 1.0：温度の水準は合います（偏り −0.06 ℃）が、給気側の上下の分布は向きが違います。湿度は約 6 % 低く出ます。結露量は論文の計算の約 0.7 倍で、多い壁の順も合いません。結露量の実測は無いので、どちらが正しいかは決められません。</strong>
+        </p>
+        <p class="src">Liu, Aizawa &amp; Yoshino (2003) Building Simulation 2003　｜　78,000 セル・確認に 209,440 セル</p>
       </span>
     </a></li>
 
