@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIJ ケース G 風環境 CFD 解析報告書 — CFD-AIJ-G-001 版 1.3</title>
+<title>AIJ ケース G 風環境 CFD 解析報告書 — CFD-AIJ-G-001 版 1.4</title>
 <!-- seo:start -->
 <link rel="canonical" href="https://kobashif.github.io/cfd-benchmark-reports/aij-caseG/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="風と空気の CFD ベンチマーク">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="AIJ ケース G 風環境 CFD 解析報告書 — CFD-AIJ-G-001 版 1.3">
+<meta property="og:title" content="AIJ ケース G 風環境 CFD 解析報告書 — CFD-AIJ-G-001 版 1.4">
 <meta property="og:description" content="AIJ ケース G（防風林の松の列、2 次元）を OpenFOAM の標準 k-ε の定常 RANS で解き、樹木の風下の風速と乱れを実測と比べた報告書">
 <meta property="og:url" content="https://kobashif.github.io/cfd-benchmark-reports/aij-caseG/">
 <meta property="og:image" content="https://kobashif.github.io/cfd-benchmark-reports/thumbs/aij-caseG.jpg">
@@ -121,7 +121,7 @@ figure video{display:block;width:100%;height:auto;border:1px solid #c9d2da}
 <div class="kind">数値流体解析 報告書 / CFD ANALYSIS REPORT</div>
 <h1>AIJ ケース G 風環境 CFD 解析報告書：防風林の樹木の風下の風と乱れ</h1>
 <p class="sub">高さ 7 m の松の列（2 次元）。樹木を風の抵抗の項で表した標準 k-ε の定常 RANS（OpenFOAM）で、樹木の風下の風速と乱れを実測と突き合わせる</p>
-<dl><dt>文書番号</dt><dd>CFD-AIJ-G-001</dd><dt>版数</dt><dd>1.3</dd><dt>発行日</dt><dd>2026-12-25</dd>
+<dl><dt>文書番号</dt><dd>CFD-AIJ-G-001</dd><dt>版数</dt><dd>1.4</dd><dt>発行日</dt><dd>2026-12-28</dd>
 <dt>ソルバー</dt><dd>OpenFOAM v2606（simpleFoam、非圧縮の定常ソルバー）</dd>
 <dt>条件</dt><dd>標準 k-ε、定常 RANS、2 次元、壁関数（対数則、地面は粗さあり）、樹木は風の抵抗の項（Cd 0.8、葉面積密度 1.17 m⁻¹）、直交の格子 3 通り（普通 34,684 セル）</dd>
 <dt>照合データ</dt><dd>日本建築学会 市街地風環境予測のための CFD ガイドブック 検証用データベース ケース G（樹木周辺の流れ）、樹木の風下 28 点</dd>
@@ -130,7 +130,7 @@ figure video{display:block;width:100%;height:auto;border:1px solid #c9d2da}
 </div>
 <div class="note"><h4>この報告書の位置づけ</h4><p>防風林の松の列の風下で、<b>風速と乱れがどこまで計算で再現できるか</b>を、OpenFOAM の標準 k-ε の定常 RANS で解いて実測と比べ、数で示す。樹木は、葉に当たる風の抵抗の項だけで表した（主の計算）。乱流モデルを替えた計算と、樹木が乱れを作り消す項を足した計算を、比べとして並べた（6 章）。自作のソルバー QuickStart が同じ答えを出すかの確かめは、別の報告書（CFD-AIJ-G-Q01）に分けた。防風の効果の評価（設計の判断）は行っていない。</p></div>
 
-<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-12-10</td><td>初版</td></tr><tr><td class="num">1.1</td><td class="num">2026-12-20</td><td><b>領域の高さを 30H から 36H にし（閉塞率 3.3 % → 2.8 %）、全計算を解き直した。</b>ガイドラインの閉塞率の目安を満たすようにするため。風速 Uxyz/UH の測点の値の変化は最大 0.0005 で、結論は変わらない。比べの表を 2.1 節に加えた。版 1.0 の全文は<a href="v1.0/">凍結版</a>に残す</td></tr><tr><td class="num">1.2</td><td class="num">2026-12-22</td><td>8 章に風の動画を加え、図 11 を計算値からなめらかに描き直した。図と動画のために同じ設定で計算し直した。表の数値と結論は変わらない</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-25</td><td>KL k-ε で解いた理由と、k の式と ε の式の両方の生成項を置き換えた形で解いたことを明記した（これまでは、原形の Kato・Launder 1993 と同じ形と読める書き方だった）。計算・図・数値・結論は変えていない。版 1.2 の全文は<a href="v1.2/">凍結版</a>に残す</td></tr></tbody></table></div>
+<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-12-10</td><td>初版</td></tr><tr><td class="num">1.1</td><td class="num">2026-12-20</td><td><b>領域の高さを 30H から 36H にし（閉塞率 3.3 % → 2.8 %）、全計算を解き直した。</b>ガイドラインの閉塞率の目安を満たすようにするため。風速 Uxyz/UH の測点の値の変化は最大 0.0005 で、結論は変わらない。比べの表を 2.1 節に加えた。版 1.0 の全文は<a href="v1.0/">凍結版</a>に残す</td></tr><tr><td class="num">1.2</td><td class="num">2026-12-22</td><td>8 章に風の動画を加え、図 11 を計算値からなめらかに描き直した。図と動画のために同じ設定で計算し直した。表の数値と結論は変わらない</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-25</td><td>KL k-ε で解いた理由と、k の式と ε の式の両方の生成項を置き換えた形で解いたことを明記した（これまでは、原形の Kato・Launder 1993 と同じ形と読める書き方だった）。計算・図・数値・結論は変えていない。版 1.2 の全文は<a href="v1.2/">凍結版</a>に残す</td></tr><tr><td class="num">1.4</td><td class="num">2026-12-28</td><td><b>接近流と樹木の風下が別の日の測定とされていることを、1 章と 11 章に加えた。</b>計算・表・図・結論は変えていない。版 1.3 の全文は<a href="v1.3/">凍結版</a>に残す</td></tr></tbody></table></div>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#s0">0. 要旨</a></li><li><a href="#s1">1. 業務概要</a></li><li><a href="#s2">2. 解析条件</a></li><li><a href="#s3">3. 検証（Verification）</a></li><li><a href="#s4">4. 流入条件の再現性</a></li><li><a href="#s5">5. 妥当性確認（Validation）</a></li><li><a href="#s6">6. 乱流モデルの影響</a></li><li><a href="#s7">7. 非定常解析の適用性</a></li><li><a href="#s8">8. 流れ場の可視化</a></li><li><a href="#s9">9. 地上の風について何が言えるか</a></li><li><a href="#s10">10. 結論</a></li><li><a href="#s11">11. 適用範囲および留意事項</a></li><li><a href="#s12">12. 参考文献</a></li><li><a href="#sA">付録 A　計算条件書</a></li><li><a href="#sB">付録 B　改訂履歴</a></li><li><a href="#sC">付録 C　図表一覧</a></li></ol></nav>
 <h2 id="s0">0. 要旨</h2>
 <div class="kpi"><div><b>0.32</b><span>風速 Uxyz/UH の hit rate（28 点、主の計算）</span></div>
@@ -153,6 +153,7 @@ figure video{display:block;width:100%;height:auto;border:1px solid #c9d2da}
 <p><b>目的：</b>樹木を抵抗の項で表した標準 k-ε の定常 RANS が、樹木の風下の風速の落ち込みと乱れをどこまで再現するかを数で示す。手法の精度を示すものであり、防風の効果の可否は判定しない。</p>
 <p><b>データの出典：</b>日本建築学会 市街地風環境予測のための CFD ガイドブック 検証用データベース（<a href="https://www.aij.or.jp/jpn/publish/cfdguide/index.htm">https://www.aij.or.jp/jpn/publish/cfdguide/index.htm</a>）のケース G の Excel のファイル。計算結果と比べて公表するときはこのデータベースを使った旨を書くことが利用の条件で、本報告書はそれに従う。<b>データは再配布しない。</b>図には照合に要る点の値だけを描いた。</p>
 <p><b>データに無いもの：</b>樹木の葉の量・抵抗の値、測った日と風向の幅、実測の不確かさ。樹冠の x の範囲は、模式図で幹が樹冠の中央にあることから −1〜＋1 m と読んだ。</p>
+<p><b>測った日について：</b>同じデータを整理した公開サイト（参考文献 [11]）によると、接近流の分布は 2000 年 12 月 28 日の 120 分、樹木の風下は同年 12 月 26 日の 10 分以上の測定で、日が違う。本報告書で使ったファイルには日付が無く、この情報は元の資料では確かめていない。</p>
 <p><b>数値の出どころ：</b>表と本文の数の多くは、計算の結果のファイルと実測のファイルから機械で生成した（測点の位置で、セルの中心の値を 2 方向に線形に補間した）。手で書いた数もある：ケースの寸法と流入の式（データのファイルの絵の中の文字から読んだ）、格子の 3 通りのセル数（2.2 節）。格子や設定を作り直したときは突き合わせが要る。</p>
 <p><b>手順の決め事：</b>乱流モデル（標準 k-ε を主、KL を比べ）・壁の扱い（壁関数）・定常とすること・樹木の扱い（抵抗の項だけ）、比べる量・指標・領域・見立ては計算の前に書いた（9.6 節）。設定を実測に合わせて選び直すことはしていない。6 章の SST と樹木の乱れの項の計算は、主の結果を見た後に足した比べである。</p>
 <h2 id="s2">2. 解析条件</h2>
@@ -272,6 +273,7 @@ figure video{display:block;width:100%;height:auto;border:1px solid #c9d2da}
 <li>主の計算は樹木が乱れを作り消す働きを入れていない。比べの計算（6 章）は主の結果を見た後に足したもので、このケースの実測で選んだものではない。</li>
 <li>流入の k は樹木の位置まで保たれない（4 章）。</li>
 <li>UH は流入の式から求めた値で、実測の基準風速の取り方はデータに書かれていない。</li>
+<li>公開サイト [11] によると、接近流と樹木の風下は別の日に測られている（1 章）。その場合、風下の実測と流入の条件は同じ時刻の組ではなく、実測との外れには、日による風の違いが含まれうる。その大きさはデータからは分からない。</li>
 <li>残差の判定は、奥行きの成分を除いて満たした（3.1 節）。</li>
 </ul>
 <h2 id="s12">12. 参考文献</h2>
@@ -286,6 +288,7 @@ figure video{display:block;width:100%;height:auto;border:1px solid #c9d2da}
 <li>Mochida, A., Tabata, Y., Iwata, T., Yoshino, H. (2008). Examining tree canopy models for CFD prediction of wind environment at pedestrian level. J. Wind Eng. Ind. Aerodyn. 96, 1667–1677.</li>
 <li>Franke, J., Hellsten, A., Schlünzen, H., Carissimo, B. (eds.) (2007). Best practice guideline for the CFD simulation of flows in the urban environment. COST Action 732.（hit rate の定義）</li>
 <li>Roache, P. J. (1998). Verification and Validation in Computational Science and Engineering. Hermosa.</li>
+<li>AIJ UWE：Known issues in the published data files（Case G）. https://aij.eddy3d.com/known-data-issues/（2026-12-28 閲覧）</li>
 </ol>
 <h2 id="sA">付録 A　計算条件書</h2>
 <div class="scroller"><table><caption>表 19　ケースの条件（データのファイルの値）</caption><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>樹木</td><td>高さ H 7 m、幹 1.2 m、樹冠 5.8 m（厚さ 2 m、x −1〜＋1 m と読んだ）、奥行きに一様</td></tr><tr><td>流入の風速</td><td>⟨u(z)⟩ ＝ 5.6 ×(z/9)^0.22 m/s</td></tr><tr><td>流入の乱れ</td><td>k ＝ 3.02 m²/s²（一定）、ε は Pk ＝ ε から</td></tr><tr><td>基準風速 UH</td><td>5.30 m/s（流入の式の z 7 m の値）</td></tr><tr><td>測点</td><td>x/H 0.25・0.5・1・2・3・4・5 × z 1.5・3・4.5・6 m、28 点</td></tr><tr><td>測った量</td><td>Uxyz/UH、k/UH²</td></tr></tbody></table></div>
@@ -293,6 +296,6 @@ figure video{display:block;width:100%;height:auto;border:1px solid #c9d2da}
 <h2 id="sB">付録 B　改訂履歴</h2>
 <p>表 1 のとおり。初版は 1.0（2026-12-10）。</p>
 <h2 id="sC">付録 C　図表一覧</h2><div class="scroller"><table><caption>表 21　図の一覧</caption><thead><tr><th>番号</th><th>題</th></tr></thead><tbody><tr><td>図 1</td><td>実測と計算（主：標準 k-ε、抵抗の項だけ）の散布図。左：風速 Uxyz/UH（灰色の帯は hit rate の幅）、右：乱れ k/UH²。色は測点の高さ</td></tr><tr><td>図 2</td><td>解析領域と格子。上：領域の全体、下：樹木の近くの格子（普通の格子）と測点 28 点</td></tr><tr><td>図 3</td><td>残差の履歴（主の計算）。破線が U・k・ε の判定 10⁻⁵、点線が p の判定 10⁻⁴</td></tr><tr><td>図 4</td><td>残差の履歴（比べの計算と格子 3 通り）。左：Ux、右：k。破線が判定 10⁻⁵</td></tr><tr><td>図 5</td><td>格子 3 通りの測点の値（標準 k-ε）。実線と丸 z 1.5 m、破線と四角 z 6 m。左：風速 Uxyz/UH、右：乱れ k/UH²。3 本の線はほぼ重なる</td></tr><tr><td>図 6</td><td>樹木ありの計算の風上の分布。左：風速 U/UH、右：乱れ k/UH²。破線が流入の式（データ）</td></tr><tr><td>図 7</td><td>樹木の風下の高さごとの分布（主の計算）。上：風速 Uxyz/UH、下：乱れ k/UH²。線 計算、黒の点 実測</td></tr><tr><td>図 8</td><td>外れの場所（主の計算）。左：風速の差 Uxyz/UH（計算 − 実測、赤は計算が速い）、右：k/UH² の差。緑は樹冠</td></tr><tr><td>図 9</td><td>複数の計算を行った結果。上：風速 Uxyz/UH、下：乱れ k/UH²。黒の点 実測</td></tr><tr><td>図 10</td><td>複数の計算を行った結果の散布図。上：風速 Uxyz/UH、下：乱れ k/UH²。色は測点の高さ（図 1 と同じ）</td></tr><tr><td>図 11</td><td>樹木のまわりの場。上：風速の大きさ |U|/UH と流線、下：乱れ k/UH²。左：主の計算、右：樹木の乱れの項を足した計算。白い枠が樹冠、白い丸が測点</td></tr><tr><td>図 12</td><td>動画：樹木のまわりの風（標準 k-ε、主の計算）。計算した平均の風に矢印を乗せて流した。矢印の向きは流れ、長さは速さ、色は風速 |U|/UH、緑の部分が樹冠。樹木の高さを通る矢印は密にした</td></tr></tbody></table></div><div class="scroller"><table><caption>表 22　表の一覧</caption><thead><tr><th>番号</th><th>題</th></tr></thead><tbody><tr><td>表 1</td><td>改訂履歴</td></tr><tr><td>表 2</td><td>結論（水準・分布・判断を項目ごとに分ける）</td></tr><tr><td>表 3</td><td>領域の高さを 30H から 36H にしたときの動き（OpenFOAM、普通の格子）</td></tr><tr><td>表 4</td><td>格子（3 通り）</td></tr><tr><td>表 5</td><td>数値解法と境界条件</td></tr><tr><td>表 6</td><td>反復収束の状態（OpenFOAM）</td></tr><tr><td>表 7</td><td>格子による照合の指標の動き（標準 k-ε）</td></tr><tr><td>表 8</td><td>格子による測点の値の差（標準 k-ε）</td></tr><tr><td>表 9</td><td>樹木ありの計算の風上の分布と流入の式の比べ</td></tr><tr><td>表 10</td><td>風速 Uxyz/UH の照合（領域ごと、主の計算）</td></tr><tr><td>表 11</td><td>乱れ k/UH² の照合（領域ごと、主の計算）</td></tr><tr><td>表 12</td><td>分布の再現（向きと大きさ）</td></tr><tr><td>表 13</td><td>複数の計算を行った結果（OpenFOAM、普通の格子、28 点）</td></tr><tr><td>表 14</td><td>主の計算との測点の差</td></tr><tr><td>表 15</td><td>実測の風速の大きさ別の当たり外れ（Uxyz/UH）</td></tr><tr><td>表 16</td><td>計算の前の見立てと結果</td></tr><tr><td>表 17</td><td>AIJ ガイドラインなどの要求と本計算</td></tr><tr><td>表 18</td><td>適用範囲</td></tr><tr><td>表 19</td><td>ケースの条件（データのファイルの値）</td></tr><tr><td>表 20</td><td>物性・樹木・止め方</td></tr><tr><td>表 21</td><td>図の一覧</td></tr><tr><td>表 22</td><td>表の一覧</td></tr></tbody></table></div>
-<div class="sig"><div>文書番号 CFD-AIJ-G-001 ／ 版 1.3 ／ 発行 2026-12-25</div><div>表と本文の数の多くは計算と実測のファイルから機械で生成した。手で書いた数は 1 章の「数値の出どころ」に挙げた</div></div></div>
+<div class="sig"><div>文書番号 CFD-AIJ-G-001 ／ 版 1.4 ／ 発行 2026-12-28</div><div>表と本文の数の多くは計算と実測のファイルから機械で生成した。手で書いた数は 1 章の「数値の出どころ」に挙げた</div></div></div>
 </body>
 </html>

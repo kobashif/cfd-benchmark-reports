@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIJ ケース L 風環境 CFD 解析報告書 — CFD-AIJ-L-001 版 1.4</title>
+<title>AIJ ケース L 風環境 CFD 解析報告書 — CFD-AIJ-L-001 版 1.5</title>
 <!-- seo:start -->
 <link rel="canonical" href="https://kobashif.github.io/cfd-benchmark-reports/aij-caseL/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="風と空気の CFD ベンチマーク">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="AIJ ケース L 風環境 CFD 解析報告書 — CFD-AIJ-L-001 版 1.4">
+<meta property="og:title" content="AIJ ケース L 風環境 CFD 解析報告書 — CFD-AIJ-L-001 版 1.5">
 <meta property="og:description" content="AIJ ケース L（温められた床の上の立方体の街区とガスの線源）を OpenFOAM の標準 k-ε で解き、風速・温度・濃さを実測と比べた報告書">
 <meta property="og:url" content="https://kobashif.github.io/cfd-benchmark-reports/aij-caseL/">
 <meta property="og:image" content="https://kobashif.github.io/cfd-benchmark-reports/thumbs/aij-caseL.jpg">
@@ -121,7 +121,7 @@ a{overflow-wrap:anywhere}
 <div class="kind">数値流体解析 報告書 / CFD ANALYSIS REPORT</div>
 <h1>AIJ ケース L 風環境 CFD 解析報告書：温められた床の上の立方体の街区の風・温度・ガスの濃さ</h1>
 <p class="sub">一辺 60 mm の立方体を 14 列 × 9 行に並べた街区の模型（風洞）。床と建物を温めた不安定な流れの中で、道路の床の線源から出したガスの広がりを、標準 k-ε の RANS（OpenFOAM）で解いて実測と突き合わせる</p>
-<dl><dt>文書番号</dt><dd>CFD-AIJ-L-001</dd><dt>版数</dt><dd>1.4</dd><dt>発行日</dt><dd>2026-12-25</dd>
+<dl><dt>文書番号</dt><dd>CFD-AIJ-L-001</dd><dt>版数</dt><dd>1.5</dd><dt>発行日</dt><dd>2026-12-28</dd>
 <dt>ソルバー</dt><dd>OpenFOAM v2606（ブジネスク近似の定常ソルバー）</dd>
 <dt>条件</dt><dd>標準 k-ε、定常の解き方（反復 7,100〜9,000 の 20 回の平均）、3 次元、壁関数（対数則）、直交の格子 3,096,628 セル、床 45.0 ℃・建物 42.2 ℃</dd>
 <dt>照合データ</dt><dd>日本建築学会 市街地風環境予測のための CFD ガイドブック 検証用データベース ケース L（非等温の立方体群とガスの線源）、344 点</dd>
@@ -130,7 +130,7 @@ a{overflow-wrap:anywhere}
 </div>
 <div class="note"><h4>この報告書の位置づけ</h4><p>床を温めた風洞の中の立方体の街区で、<b>風速・温度・ガスの濃さがどこまで計算で再現できるか</b>を、OpenFOAM の標準 k-ε の RANS で解いて実測と比べ、数で示す。定常の解き方では解が一点に落ち着かず、測点の値が約 1,000 反復の周期で動き続けた（極限周期）。そこで、反復 7,100〜9,000 の 100 反復ごとの 20 回の平均を報告の値とし、振れの幅を添えた。乱流モデルを KL に替えた計算を比べとして並べた（6 章）。自作のソルバー QuickStart が同じ答えを出すかの確かめは、別の報告書（CFD-AIJ-L-Q01）に分けた。街区の風環境や大気の質の評価（設計の判断）は行っていない。</p></div>
 
-<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-12-10</td><td>初版</td></tr><tr><td class="num">1.1</td><td class="num">2026-12-13</td><td>7 章に、QuickStart で解いた LES の時間平均（CFD-AIJ-L-Q01 の 7 章）への案内を加えた</td></tr><tr><td class="num">1.2</td><td class="num">2026-12-19</td><td>9.7 節の表に、横の面と上の面までの距離の行を加え、横の面が目安を満たさないことと、その理由（風洞の断面に合わせたため）を書いた。計算と結果の数は変えていない</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-20</td><td>8 章に、ガスが広がる様子の動画 2 本（床から 4 mm の面と縦の断面）を加えた。結果の数は変えていない</td></tr><tr><td class="num">1.4</td><td class="num">2026-12-25</td><td>KL k-ε で解いた理由と、k の式と ε の式の両方の生成項を置き換えた形で解いたことを明記した（これまでは、原形の Kato・Launder 1993 と同じ形と読める書き方だった）。計算・図・数値・結論は変えていない。版 1.3 の全文は<a href="v1.3/">凍結版</a>に残す</td></tr></tbody></table></div>
+<div class="scroller"><table><caption>表 1　改訂履歴</caption><thead><tr><th>版</th><th>日付</th><th>改訂内容</th></tr></thead><tbody><tr><td class="num">1.0</td><td class="num">2026-12-10</td><td>初版</td></tr><tr><td class="num">1.1</td><td class="num">2026-12-13</td><td>7 章に、QuickStart で解いた LES の時間平均（CFD-AIJ-L-Q01 の 7 章）への案内を加えた</td></tr><tr><td class="num">1.2</td><td class="num">2026-12-19</td><td>9.7 節の表に、横の面と上の面までの距離の行を加え、横の面が目安を満たさないことと、その理由（風洞の断面に合わせたため）を書いた。計算と結果の数は変えていない</td></tr><tr><td class="num">1.3</td><td class="num">2026-12-20</td><td>8 章に、ガスが広がる様子の動画 2 本（床から 4 mm の面と縦の断面）を加えた。結果の数は変えていない</td></tr><tr><td class="num">1.4</td><td class="num">2026-12-25</td><td>KL k-ε で解いた理由と、k の式と ε の式の両方の生成項を置き換えた形で解いたことを明記した（これまでは、原形の Kato・Launder 1993 と同じ形と読める書き方だった）。計算・図・数値・結論は変えていない。版 1.3 の全文は<a href="v1.3/">凍結版</a>に残す</td></tr><tr><td class="num">1.5</td><td class="num">2026-12-28</td><td><b>実測の左右の違いとその影響を、5.5 節と 11 章に加えた。</b>計算・表・図・結論は変えていない。版 1.4 の全文は<a href="v1.4/">凍結版</a>に残す</td></tr></tbody></table></div>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#s0">0. 要旨</a></li><li><a href="#s1">1. 業務概要</a></li><li><a href="#s2">2. 解析条件</a></li><li><a href="#s3">3. 検証（Verification）</a></li><li><a href="#s4">4. 流入条件の再現性</a></li><li><a href="#s5">5. 妥当性確認（Validation）</a></li><li><a href="#s6">6. 乱流モデルの影響</a></li><li><a href="#s7">7. 非定常解析の適用性</a></li><li><a href="#s8">8. 流れ場の可視化</a></li><li><a href="#s9">9. 地上の風について何が言えるか</a></li><li><a href="#s10">10. 結論</a></li><li><a href="#s11">11. 適用範囲および留意事項</a></li><li><a href="#s12">12. 参考文献</a></li><li><a href="#sA">付録 A　計算条件書</a></li><li><a href="#sB">付録 B　改訂履歴</a></li><li><a href="#sC">付録 C　図表一覧</a></li></ol></nav>
 <h2 id="s0">0. 要旨</h2>
 <div class="kpi"><div><b>0.47</b><span>風速 u/uH の hit rate（344 点、主の計算）</span></div>
@@ -212,6 +212,7 @@ a{overflow-wrap:anywhere}
 <p>測点の高さは床から測った値（z 4〜150 mm）で、計算も同じ床からの高さで値を取った。一番低い z 4 mm は、床から 6 段目のセルの中心（床の第 1 層 0.65 mm）のあたりで、補間の値は壁関数の第 1 セルの値ではない。z 4 mm と 10 mm の点は、床の近くの速度の勾配の大きい所にある。</p>
 <h3>5.5 落ち着かない測点の扱いと、除いた点</h3>
 <p>測点の値は 20 回で動く（3.2 節）。報告の値は 20 回の平均で、振れの幅は図 1 の縦線と表 6 に示した。<b>除いた測点は無い</b>（344 点すべてを使った）。ただし濃さの比（幾何平均の比・対数の相関）では、実測か計算の濃さが 0 以下の 5 点を比の計算から外した（FAC2 の分母には入れている）。</p>
+<p><b>実測は左右対称ではない。</b>y の正負で対になる測点が 110 組ある。u/uH の平均は +y 側 0.547、−y 側 0.655 で、+y 側が 17 % 低い。空気の温度は +y 側が平均 1.6 ℃ 高い。違いは街区の中だけでなく建物の高さより上にもある（z &gt; H の 40 組で、u/uH は +y 側が平均 0.12 低い）。模型も流入の条件も左右対称なので、左右で同じ値を返す計算では、対になる測点の u/uH の RMSE は、全 110 組で 0.083、建物の高さ以下の 70 組で 0.092 より小さくできない（左右の差の二乗平均平方根の半分）。全点の RMSE 0.243、建物の高さ以下の 0.302 には、この分が含まれるが、外れの大半はそれでは説明できない。左右の違いの原因はデータからは分からない。同じことは、データを整理した公開サイト（参考文献 [10]）も指摘している。</p>
 <h2 id="s6">6. 乱流モデルの影響</h2>
 <p>主の計算（標準 k-ε）のほかに、同じ格子・同じ条件で、乱流モデルを替えた計算を解いた。<b>Kato–Launder（KL）</b>を比べに加えた。KL を比べに加えたのは、標準 k-ε は、風が建物に当たる所で乱れを実際より大きく出しやすく、KL はこれを抑えるため、その違いが結果にどれだけ効くかを見るためである。KL は、乱れの生成項の S²（S：ひずみ速度）を S·Ω（Ω：回転速度）に置き換える Kato–Launder 型で、<b>k の式と ε の式の両方の生成項を置き換えた形で解いた</b>。Kato・Launder (1993) の原形は k の式だけを置き換える。主と同じく 9,000 反復まで回し、同じ 20 回の平均を取った。主は替えない。</p>
 <div class="scroller"><table><caption>表 14　複数の計算を行った結果（OpenFOAM、20 回の平均）</caption><thead><tr><th>計算</th><th>u hit 全点</th><th>建物の高さ以下</th><th>その上</th><th>θ* の偏り</th><th>θ* の上の RMSE</th><th>c FAC2</th><th>c 比 全点</th><th>c 比 建物の高さ以下</th><th>c 比 線源のある道</th><th>k の偏り</th></tr></thead><tbody><tr><td>標準 k-ε（主）</td><td class="num">0.47</td><td class="num">0.14</td><td class="num">0.82</td><td class="num">+0.226</td><td class="num">0.123</td><td class="num">0.26</td><td class="num">0.81</td><td class="num">2.97</td><td class="num">0.33</td><td class="num">−0.0084</td></tr><tr><td>KL</td><td class="num">0.49</td><td class="num">0.15</td><td class="num">0.86</td><td class="num">+0.226</td><td class="num">0.122</td><td class="num">0.25</td><td class="num">0.70</td><td class="num">2.85</td><td class="num">0.25</td><td class="num">−0.0088</td></tr></tbody></table></div><p class="capnote">c 比は幾何平均の比 M÷O。</p>
@@ -275,6 +276,7 @@ a{overflow-wrap:anywhere}
 <li>流入の分布は街区の手前で保たれていない（4 章）。</li>
 <li>ガスは流れを変えない量として解き、ガスの温度と浮力は入れていない。</li>
 <li>k-ω SST は定常の解き方で落ち着かず、結果を載せていない（6 章）。</li>
+<li>実測は左右対称ではなく、左右対称な計算では合わせられない分がある（5.5 節）。</li>
 </ul>
 <h2 id="s12">12. 参考文献</h2>
 <ol class="refs">
@@ -287,6 +289,7 @@ a{overflow-wrap:anywhere}
 <li>Chang, J. C., Hanna, S. R. (2004). Air quality model performance evaluation. Meteorol. Atmos. Phys. 87, 167–196.（FAC2・幾何平均の比）</li>
 <li>Franke, J., Hellsten, A., Schlünzen, H., Carissimo, B. (eds.) (2007). Best practice guideline for the CFD simulation of flows in the urban environment. COST Action 732.（hit rate の定義）</li>
 <li>Roache, P. J. (1998). Verification and Validation in Computational Science and Engineering. Hermosa.</li>
+<li>AIJ UWE：Known issues in the published data files（Case L）. https://aij.eddy3d.com/known-data-issues/（2026-12-28 閲覧）</li>
 </ol>
 <h2 id="sA">付録 A　計算条件書</h2>
 <div class="scroller"><table><caption>表 19　ケースの条件（データのファイルの値）</caption><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>模型</td><td>立方体 H 60 mm、14 列 × 9 行、間隔 60 mm（建蔽率 0.25）。中心 x −930＋120 i mm、y −480＋120 j mm</td></tr><tr><td>基準風速 uH</td><td>1.3394 m/s（z ＝ H）</td></tr><tr><td>温度</td><td>床 45.01 ℃、z ＝ H の流入 14.75 ℃、Δθ 30.26 ℃、建物の表面 42.20 ℃</td></tr><tr><td>ガス</td><td>エチレン 100 %、500 cc/min（q 8.333 × 10⁻⁶ m³/s）、線源 x −168.5〜−131.5 mm・全幅</td></tr><tr><td>流入</td><td>x −400 mm・y 0 の 25 高さ（z 3〜320 mm）の u・k・温度（模型を置く前）</td></tr><tr><td>測点</td><td>344 点（z 4・10・30・50・70・90・110・150 mm）</td></tr><tr><td>測った量</td><td>u/uH、θ*、c/c0、k/uH²</td></tr></tbody></table></div>
@@ -294,6 +297,6 @@ a{overflow-wrap:anywhere}
 <h2 id="sB">付録 B　改訂履歴</h2>
 <p>表 1 のとおり。版 1.0 が初版である。</p>
 <h2 id="sC">付録 C　図表一覧</h2><div class="scroller"><table><caption>表 21　図の一覧</caption><thead><tr><th>番号</th><th>題</th></tr></thead><tbody><tr><td>図 1</td><td>実測と計算（主：標準 k-ε、20 回の平均）の散布図。左から u/uH（灰色の帯は hit rate の幅、縦線は 20 回の最小〜最大）、θ*、c/c0（灰色は 2 倍の幅）、k/uH²。赤 建物の高さ以下、青 その上</td></tr><tr><td>図 2</td><td>解析領域と測点。上：平面（灰色 立方体、黄色 線源）、下：縦の断面と流入の u の分布。風は x の正の向き</td></tr><tr><td>図 3</td><td>線源のある道のまわりの格子。左：平面（床から 4 mm の測点を赤で示す）、右：縦の断面</td></tr><tr><td>図 4</td><td>残差の履歴。破線 U・T・k・ε の判定 10⁻⁴、点線 p_rgh の判定 10⁻³。黄色の帯が平均した区間（7,100〜9,000）</td></tr><tr><td>図 5</td><td>20 回それぞれで採点した指標。破線が 20 回の平均の値で採点した指標、四角は標準 k-ε の 6,000・6,500・7,000 反復の値。黄色の帯が平均した区間</td></tr><tr><td>図 6</td><td>20 回の振れの場所（標準 k-ε、床から 4 mm）。上：u/uH の標準偏差、下：c/c0 の標準偏差 ÷ 平均。黄色が線源</td></tr><tr><td>図 7</td><td>流入の分布。黒の点：実測（模型を置く前、x −400 mm）で、流入面に与えた値。線：主の計算の、最初の立方体の 1H 風上の分布（20 回の平均）。左から u/uH、k/uH²、θ*</td></tr><tr><td>図 8</td><td>高さごとの分布。上から u/uH（薄い帯は 20 回の平均 ± 2 × 標準偏差）、θ*、c/c0。実線 標準 k-ε（主）、破線 KL、黒の点 実測。点線が建物の高さ</td></tr><tr><td>図 9</td><td>立方体の間の道（y 60 mm）の床から 4 mm の u/uH（上）と c/c0（下）。黒の点 実測、実線 標準 k-ε（主）、破線 KL。黄色が線源</td></tr><tr><td>図 10</td><td>外れの場所（主の計算）。上：床から 4 mm、下：床から 30 mm。左：u/uH の差（赤は計算が速い）、右：log2（計算 ÷ 実測）の濃さ（茶は計算が濃い）</td></tr><tr><td>図 11</td><td>複数の計算を行った結果。上：実測と計算（丸 標準 k-ε、四角 KL）。下：KL と標準 k-ε の比べ（左 床から 30 mm の k の比、中 床から 4 mm の濃さの比、右 床から 4 mm の u/uH の差）</td></tr><tr><td>図 12</td><td>主の計算の場（20 回の平均）。上：床から 4 mm の u/uH と流れの線（黒の点 実測の u が負、白の点 正）、中：床から 4 mm の c/c0（丸の中の色が実測）、下：立方体の間の道（y 60 mm）の縦の断面の u/uH と流れの線。黄色が線源</td></tr><tr><td>図 13</td><td>立方体の間の道（y 60 mm）の縦の断面。上：θ*、下：c/c0。丸の中の色が実測</td></tr><tr><td>図 14</td><td>動画：床から 4 mm の面の c/c0 が広がる様子（主の計算の 20 回の平均の流れの上で、線源を時刻 0 に開いた）。橙の破線の間が線源。下の帯は領域にあるガスの量の、最後の量に対する割合</td></tr><tr><td>図 15</td><td>動画：縦の断面の c/c0 が広がる様子。上：立方体の列の中心（y 0）、下：立方体の間の道（y 60 mm）。橙が線源</td></tr></tbody></table></div><div class="scroller"><table><caption>表 22　表の一覧</caption><thead><tr><th>番号</th><th>題</th></tr></thead><tbody><tr><td>表 1</td><td>改訂履歴</td></tr><tr><td>表 2</td><td>結論（水準・分布・判断を項目ごとに分ける）</td></tr><tr><td>表 3</td><td>格子</td></tr><tr><td>表 4</td><td>数値解法と境界条件</td></tr><tr><td>表 5</td><td>反復収束の状態（OpenFOAM）</td></tr><tr><td>表 6</td><td>20 回の振れの大きさ（OpenFOAM）</td></tr><tr><td>表 7</td><td>最初の立方体の 1H 風上の分布と与えた分布の差</td></tr><tr><td>表 8</td><td>風速 u/uH の照合（領域ごと、主の計算）</td></tr><tr><td>表 9</td><td>温度 θ* の照合（領域ごと、主の計算）</td></tr><tr><td>表 10</td><td>濃さ c/c0 の照合（領域ごと、主の計算）</td></tr><tr><td>表 11</td><td>高さごとの濃さの比（主の計算）</td></tr><tr><td>表 12</td><td>乱れ k/uH² の照合（領域ごと、主の計算）</td></tr><tr><td>表 13</td><td>分布の再現（向きと大きさ）</td></tr><tr><td>表 14</td><td>複数の計算を行った結果（OpenFOAM、20 回の平均）</td></tr><tr><td>表 15</td><td>実測の風速の大きさ別の当たり外れ（u/uH）</td></tr><tr><td>表 16</td><td>計算の前の見立てと結果</td></tr><tr><td>表 17</td><td>AIJ ガイドラインなどの要求と本計算</td></tr><tr><td>表 18</td><td>適用範囲</td></tr><tr><td>表 19</td><td>ケースの条件（データのファイルの値）</td></tr><tr><td>表 20</td><td>物性・止め方</td></tr><tr><td>表 21</td><td>図の一覧</td></tr><tr><td>表 22</td><td>表の一覧</td></tr></tbody></table></div>
-<div class="sig"><div>文書番号 CFD-AIJ-L-001 ／ 版 1.4 ／ 発行 2026-12-25</div><div>表と本文の数の多くは計算と実測のファイルから機械で生成した。手で書いた数は 1 章の「数値の出どころ」に挙げた</div></div></div>
+<div class="sig"><div>文書番号 CFD-AIJ-L-001 ／ 版 1.5 ／ 発行 2026-12-28</div><div>表と本文の数の多くは計算と実測のファイルから機械で生成した。手で書いた数は 1 章の「数値の出どころ」に挙げた</div></div></div>
 </body>
 </html>
