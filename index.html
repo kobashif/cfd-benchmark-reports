@@ -491,7 +491,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">室内気流・通風</p>
-  <p class="count">17 件</p>
+  <p class="count">19 件</p>
 
   <ol class="list">
     <li><a class="item" href="annex20-2d/">
@@ -614,6 +614,21 @@ footer strong{color:var(--ink);font-weight:600}
       </span>
     </a></li>
 
+    <li><a class="item" href="nguyen-condensation/">
+      <img class="thumb" src="thumbs/nguyen-condensation.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">ガラスに結露する試験室（Nguyen 2018）</span>
+          <span class="key">湿度・結露、実測 12 点</span>
+        </span>
+        <p class="desc">
+          天井から暖かく湿った空気を吹き出し、冷やしたガラスに結露させる実大の試験室（INSA Lyon の MINIBAT）。自作のソルバー QuickStart の標準 k-ε で定常に解き、温度・湿度・風速を照合しました。湿った空気が広がってガラスに結露するまでの動画つきです。
+          <strong>版 1.0：結露するかしないかは合います。温度は 0.6〜1.1 ℃、湿度は 0.8〜0.9 g/kg 高く、結露量は実測の収支から推定した幅より少なく出ます。同じ試験室の結露の無い実験も 7 つの計算で解きましたが、排気の温度はどれも 1.1〜1.6 ℃ 高く、ずれの理由は特定できていません。</strong>
+        </p>
+        <p class="src">Nguyen (2018) INSA Lyon 博士論文・Nguyen ほか (2019) Building and Environment 156　｜　646,051 セル・確認に 1,250,884 セル</p>
+      </span>
+    </a></li>
+
     <li><a class="item" href="minibat/">
       <img class="thumb" src="thumbs/minibat.jpg" alt="" loading="lazy" width="560" height="291">
       <span>
@@ -641,6 +656,21 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 1.0：実測の速さを入口に与えると、温度は実測より 0.6〜0.9 ℃ 高くなります。このずれの大半は換気の量ではなく、窓から入る日射の量の入力（水平面の値を 100 % 透過）で説明でき、窓に入る量とガラスの透過率（0.7、仮定）で直すと偏りは +0.36 ℃、14 点中 10 点が ±0.5 ℃ に入ります。窓側と奥の温度の差の向きは実測と逆のままです。空気の流れを立体で動かして見られます。</strong>
         </p>
         <p class="src">Hajdukiewicz ほか (2013) Building and Environment 70 の実測　｜　約 51 万セル</p>
+      </span>
+    </a></li>
+
+    <li><a class="item" href="cjb1-ventilation/">
+      <img class="thumb" src="thumbs/cjb1-ventilation.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">サントドミンゴの集合住宅の通風と快適性（CJB1）</span>
+          <span class="key">通風・日射・快適性</span>
+        </span>
+        <p class="desc">
+          高温多湿の町の集合住宅の最上階の住戸で、風がどの窓から入り、どの部屋を涼しくするかを、日射と周りの建物を含めて QuickStart の k-ω SST で解きました。部屋ごとの換気量・PMV・SET*・WBGT と、窓まわりの改修案、建物の向きの影響を示します。風の流れの動画つきです。室内の風速の実測は無く、室温も並び順だけを実測と比べています。
+          <strong>版 1.1：5 月の午後の日射の下では、風が 1 時間に約 92 回分通っても PMV は 1.6〜2.1 で、快適には届きません。部屋に入る熱の 74 % は屋根から来ます。寝室 B2 の窓の脇にそで壁を付けると、B2 は 0.4 ℃ 下がり、隣の B3 は 0.5 ℃ 上がります。B2 の室温の順位は実測と逆です。</strong>
+        </p>
+        <p class="src">室温・湿度の実測は Peña ほか (2026) Buildings 16, 5074　｜　約 700 万セル</p>
       </span>
     </a></li>
 
