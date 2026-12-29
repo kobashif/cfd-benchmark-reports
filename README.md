@@ -42,6 +42,7 @@
 | [壁に結露する試験室](liu-condensation/) | 湿度・結露（非定常）、QuickStart（自作のソルバー） | Liu・Aizawa・Yoshino (2003) Building Simulation 2003、試験室の温度・湿度の実測 |
 | [ガラスに結露する試験室](nguyen-condensation/) | 湿度・結露（定常）、QuickStart（自作のソルバー） | Nguyen (2018) INSA Lyon 博士論文、試験室の温度・湿度・風速の実測 |
 | [MINIBAT 天井近くの噴流と窓の日射](minibat/) | 天井近くの水平噴流（等温・温風・冷風）、窓の日射と快適性 | Gresse ほか (2020) Data in Brief の実測（CC BY 4.0）、Kuznik (2005) |
+| [混合換気の試験室](cetin-mixing/) | 天井ぎわの噴流による混合換気（等温）・空気交換効率、QuickStart（自作のソルバー） | Cetin ほか (2026) E3S Web of Conferences 716, 01055 の試験室の風速・空気交換効率の実測（CC BY 4.0） |
 | [自然換気の会議室](galway/) | 窓 2 面の自然換気（非等温）・日射 | Hajdukiewicz ほか (2013) Building and Environment 70、NUI Galway の会議室の実測 |
 | [サントドミンゴの集合住宅の通風と快適性](cjb1-ventilation/) | 住戸の通風（非等温）・日射・快適性、QuickStart（自作のソルバー） | Peña ほか (2026) Buildings 16, 5074 の室温・湿度の実測（室内の風速の実測は無い） |
 | [ダブルスキンの中空層](dsf/) | ダブルスキンの中空層の自然換気（非等温）・日射 | Kalyanova・Heiselberg (2009) DCE Technical Report No. 027 の実大試験の測定、Angeli・Dama (2015)・Dama ほか (2017) |

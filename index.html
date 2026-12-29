@@ -491,7 +491,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- ================================================================ -->
 <section>
   <p class="label">室内気流・通風</p>
-  <p class="count">19 件</p>
+  <p class="count">20 件</p>
 
   <ol class="list">
     <li><a class="item" href="annex20-2d/">
@@ -641,6 +641,21 @@ footer strong{color:var(--ink);font-weight:600}
           <strong>版 1.2：等温・温風・冷風のどれも、噴流は実測より遅く減ります（吹出口から 5 D で実測の約 2 倍の速さ）。格子・差分・壁関数を替えてもこの遅れは変わりません。版 1.1 までの「等温は合う」は見かけでした。日射の条件は実験に無い仮想の条件です。</strong>
         </p>
         <p class="src">Gresse ほか (2020) Data in Brief・Kuznik (2005)　｜　536,941 セル</p>
+      </span>
+    </a></li>
+
+    <li><a class="item" href="cetin-mixing/">
+      <img class="thumb" src="thumbs/cetin-mixing.jpg" alt="" loading="lazy" width="560" height="291">
+      <span>
+        <span class="head">
+          <span class="title">混合換気の試験室（Cetin ほか 2026）</span>
+          <span class="key">換気の効率、実測 48 点</span>
+        </span>
+        <p class="desc">
+          天井ぎわの細い吹出口から水平に吹き出す、等温の実大の試験室（ベルリン工科大学）。吸込口が床の近くにある部屋と天井にある部屋を、自作のソルバー QuickStart の標準 k-ε で定常に解き、風速と空気交換効率を照合しました。論文の STAR-CCM+ の計算とも比べています。入った空気が吸込口に届くまでの動画つきです。
+          <strong>版 1.0：噴流の風速は平均では合います（−4 %・−5 %）が、下側で遅く上側で速いずれが打ち消し合った結果で、高さごとには合いません。部屋の中央と床ぎわは約 4 割遅く出ます。床の近くで吸うほうが効率が高いという順番は合いますが、2 室の差は実測の約半分です。</strong>
+        </p>
+        <p class="src">Cetin ほか (2026) E3S Web of Conferences 716, 01055（CC BY 4.0）　｜　696,570 セル・確認に 1,530,529 セル</p>
       </span>
     </a></li>
 
